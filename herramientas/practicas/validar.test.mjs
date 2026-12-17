@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FICHA, SLUG, TEMPLATE, makeMp4, makeSite, swap } from './ayudas-test.mjs';
+import { ROOT } from './comun.mjs';
 import { validatePractice } from './validar.mjs';
 
 const CLIP = 'clips/01_ciclo.mp4';
@@ -159,7 +160,7 @@ test('blocks a missing ficha and an invalid slug', (t) => {
 
 test('command line reports errors and sets the exit code', () => {
   const script = fileURLToPath(new URL('./validar.mjs', import.meta.url));
-  const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', cwd: ROOT });
 
   const missing = run('evidencias/practica-que-no-existe');
   assert.equal(missing.status, 1);

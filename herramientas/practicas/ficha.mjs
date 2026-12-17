@@ -153,9 +153,10 @@ function parseBlocks(lines, errors) {
   return blocks;
 }
 
-function toSection({ line }, blocks) {
+function toSection({ line, lines }, blocks) {
   return {
     line,
+    lastLine: lines.at(-1)?.line ?? line,
     blocks: blocks.map(({ type, entries }) => (
       type === 'p' ? { type, text: entries[0].text } : { type, items: entries.map((entry) => entry.text) }
     )),

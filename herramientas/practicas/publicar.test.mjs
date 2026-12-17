@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FICHA, SLUG, makePng, makeSite, swap } from './ayudas-test.mjs';
+import { ROOT } from './comun.mjs';
 import { preparePractice } from './preparar.mjs';
 import { publishPractice } from './publicar.mjs';
 
@@ -91,7 +92,7 @@ test('publishing twice updates instead of duplicating', async (t) => {
 
 test('command line requires the fingerprint', () => {
   const script = fileURLToPath(new URL('./publicar.mjs', import.meta.url));
-  const run = spawnSync(process.execPath, [script, 'evidencias/practica-que-no-existe'], { encoding: 'utf8' });
+  const run = spawnSync(process.execPath, [script, 'evidencias/practica-que-no-existe'], { encoding: 'utf8', cwd: ROOT });
   assert.equal(run.status, 1);
   assert.match(run.stderr, /huella/);
 });

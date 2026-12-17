@@ -173,6 +173,18 @@ function checkEvidence(dir, { meta, captures, clips }) {
 
 // ---------- entry point ----------
 
+/** Scans the raw lines and also the joined text, where data split over two lines shows up. */
+function scanFicha(text, sections, privateTerms) {
+  const raw = scanText(text, privateTerms);
+  const addJoined = (kind) => Object.values(sections).flatMap((section) => {
+    const known = raw[kind].filter(({ line }) => line >= section.line && line <= section.lastLine).map(({ message }) => message);
+    const messages = scanText(section.text, privateTerms)[kind].map(({ message }) => message);
+    return [...new Set(messages)].filter((message) => !known.includes(message))
+      .map((message) => ({ line: section.line, message: `${message} Está repartido en varias líneas de «${section.title}».` }));
+  });
+  return { errors: [...raw.errors, ...addJoined('errors')], warnings: [...raw.warnings, ...addJoined('warnings')] };
+}
+
 function collectWarnings({ captures, clips, template, privateTerms, scan }) {
   const exampleAlts = template.captures.map(({ alt }) => alt).filter(Boolean);
   return [
@@ -195,8 +207,8 @@ export function validatePractice({ root = ROOT, slug }) {
   const source = readFileSync(path);
   const text = source.toString('utf8');
   const privateTerms = readPrivateTerms(root);
-  const scan = scanText(text, privateTerms ?? []);
   const { ficha, errors: formatErrors } = parseFicha(text);
+  const scan = scanFicha(text, ficha?.sections ?? {}, privateTerms ?? []);
   if (!ficha) return { errors: [...formatErrors, ...scan.errors], warnings: scan.warnings, practice: null };
 
   const { ficha: template } = parseFicha(readFileSync(join(root, 'plantillas', 'ficha.md'), 'utf8'));

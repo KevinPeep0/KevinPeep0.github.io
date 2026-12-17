@@ -2,9 +2,16 @@
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const JPEG_SIGNATURE = Buffer.from([0xff, 0xd8, 0xff]);
-const CONTAINERS = ['moov', 'trak', 'mdia'];
-// Titles, locations and editor data live here. The player needs none of them.
-const METADATA_BOXES = ['udta', 'meta', 'uuid', 'free', 'skip'];
+const CONTAINERS = ['moov', 'trak', 'mdia', 'minf', 'stbl'];
+const MAX_DEPTH = 8;
+// What a player needs. Any other box may hold titles, locations or editor data.
+const PLAYBACK_BOXES = [
+  ...CONTAINERS, 'ftyp', 'styp', 'mdat', 'moof', 'mfra', 'sidx', 'mvex',
+  'mvhd', 'tkhd', 'tref', 'edts', 'mdhd', 'hdlr', 'elng', 'vmhd', 'nmhd', 'dinf',
+  'stsd', 'stts', 'stss', 'ctts', 'cslg', 'stsc', 'stsz', 'stz2', 'stco', 'co64', 'sdtp', 'sgpd', 'sbgp',
+];
+const DATED_BOXES = ['mvhd', 'tkhd', 'mdhd'];
+const HANDLER_NAME_AT = 24;
 const NOT_MP4 = 'El archivo no es un MP4 válido o está dañado.';
 
 /** @returns {'image/png'|'image/jpeg'|null} */
@@ -15,7 +22,8 @@ export function imageType(data) {
 }
 
 /** Walks the MP4 boxes. start/end delimit the box content. */
-function* walkBoxes(data, from = 0, to = data.length) {
+function* walkBoxes(data, from = 0, to = data.length, parents = []) {
+  if (parents.length > MAX_DEPTH) throw new Error(NOT_MP4);
   let offset = from;
   while (offset < to) {
     if (offset + 8 > to) throw new Error(NOT_MP4);
@@ -30,9 +38,9 @@ function* walkBoxes(data, from = 0, to = data.length) {
       size = to - offset;
     }
     if (size < header || offset + size > to) throw new Error(NOT_MP4);
-    const box = { type, offset, start: offset + header, end: offset + size };
+    const box = { type, offset, start: offset + header, end: offset + size, parent: parents.at(-1) };
     yield box;
-    if (CONTAINERS.includes(type)) yield* walkBoxes(data, box.start, box.end);
+    if (CONTAINERS.includes(type)) yield* walkBoxes(data, box.start, box.end, [...parents, type]);
     offset = box.end;
   }
 }
@@ -62,15 +70,25 @@ export function probeMp4(data) {
   const duration = readDuration(movie);
   if (!duration) throw new Error('No se puede leer la duración del MP4.');
   const { width, height } = contents('tkhd').map(readSize).find((size) => size.width && size.height) ?? { width: 0, height: 0 };
-  return { duration, width, height, handlers: contents('hdlr').map((content) => content.toString('latin1', 8, 12)) };
+  // Some files repeat hdlr inside minf; only the one in mdia tells the kind of track.
+  const handlers = boxes.filter(({ type, parent }) => type === 'hdlr' && parent === 'mdia')
+    .map(({ start }) => data.toString('latin1', start + 8, start + 12));
+  return { duration, width, height, handlers };
 }
 
 /** Returns a copy with the metadata blanked. Sizes stay equal so the video offsets remain valid. */
 export function stripMp4Metadata(data) {
   const clean = Buffer.from(data);
-  for (const box of [...walkBoxes(data)].filter(({ type }) => METADATA_BOXES.includes(type))) {
-    clean.write('free', box.offset + 4, 'latin1');
-    clean.fill(0, box.start, box.end);
+  for (const { type, offset, start, end } of walkBoxes(data)) {
+    if (!PLAYBACK_BOXES.includes(type)) {
+      clean.write('free', offset + 4, 'latin1');
+      clean.fill(0, start, end);
+    } else if (DATED_BOXES.includes(type)) {
+      // Creation and modification dates follow the version byte and flags.
+      clean.fill(0, start + 4, Math.min(end, start + (data[start] === 1 ? 20 : 12)));
+    } else if (type === 'hdlr' && end - start > HANDLER_NAME_AT) {
+      clean.fill(0, start + HANDLER_NAME_AT, end);
+    }
   }
   return clean;
 }
