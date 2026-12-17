@@ -28,10 +28,12 @@ function assertRefused(site, pattern) {
 test('copies only the approved files', async (t) => {
   const site = await prepared(t);
   const { written, removed } = publishPractice(site);
-  assert.equal(written.length, 4);
+  assert.equal(written.length, 7);
+  assert.equal(written.at(-1), 'js/practicas.js');
+  assert.match(readFileSync(join(site.root, 'js', 'practicas.js'), 'utf8'), new RegExp(`practicas/${SLUG}/index.html`));
   assert.deepEqual(removed, []);
-  assert.deepEqual(readdirSync(mediaDir(site)).sort(), ['01_ciclo.mp4', '01_escena.webp', '02_programa.webp']);
-  assert.deepEqual(readdirSync(join(site.root, 'practicas', SLUG)), ['practica.json']);
+  assert.deepEqual(readdirSync(mediaDir(site)).sort(), ['01_ciclo.mp4', '01_escena.webp', '02_programa.webp', 'compartir.jpg']);
+  assert.deepEqual(readdirSync(join(site.root, 'practicas', SLUG)).sort(), ['index.html', 'practica.json']);
 });
 
 test('refuses a malformed or different fingerprint', async (t) => {
@@ -86,7 +88,8 @@ test('publishing twice updates instead of duplicating', async (t) => {
   const { removed } = publishPractice({ ...site, fingerprint });
 
   assert.deepEqual(removed, [`Recursos/practicas/${SLUG}/02_programa.webp`]);
-  assert.deepEqual(readdirSync(mediaDir(site)).sort(), ['01_ciclo.mp4', '01_escena.webp']);
+  assert.deepEqual(readdirSync(mediaDir(site)).sort(), ['01_ciclo.mp4', '01_escena.webp', 'compartir.jpg']);
+  assert.equal(readFileSync(join(site.root, 'js', 'practicas.js'), 'utf8').split('index.html').length, 2);
   assert.match(readFileSync(join(site.root, 'practicas', SLUG, 'practica.json'), 'utf8'), /Cuenta seis/);
 });
 

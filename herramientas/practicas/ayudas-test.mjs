@@ -1,12 +1,14 @@
 // Shared test fixtures: a throwaway site root with one practice in it.
+import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { crc32, deflateSync } from 'node:zlib';
+import { findChrome } from './chrome.mjs';
+import { ROOT } from './comun.mjs';
 
-const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const TEMPLATE = join(REPO, 'plantillas', 'ficha.md');
+export const TEMPLATE = join(ROOT, 'plantillas', 'ficha.md');
 export const SLUG = 'practica-00-prueba';
 
 export const FICHA = `---
@@ -64,7 +66,7 @@ Se usa en líneas de envasado.
 
 const DATA_JS = `window.SiteData = Object.freeze({
   areas: Object.freeze({ programacion: 'Programación', automatizacion: 'Automatización', ia: 'IA' }),
-  projects: Object.freeze([{ slug: 'formacion-plc-s7-1200' }]),
+  projects: Object.freeze([{ slug: 'formacion-plc-s7-1200', title: 'Formación PLC S7-1200' }]),
 });`;
 
 /** Replaces text and fails loudly if the fixture no longer contains it. */
@@ -135,6 +137,16 @@ export function makeMp4({ seconds = 10, tracks = ['vide'], version = 0 } = {}) {
   ]);
 }
 
+/** HTML of a local page after its scripts have run. */
+export function dumpDom(path) {
+  const profile = mkdtempSync(join(tmpdir(), 'practica-dom-'));
+  const args = ['--headless=new', `--user-data-dir=${profile}`, '--no-first-run', '--virtual-time-budget=2000', '--dump-dom', pathToFileURL(path).href];
+  const { stdout, error } = spawnSync(findChrome(), args, { encoding: 'utf8', timeout: 30_000 });
+  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  if (error) throw error;
+  return stdout;
+}
+
 /** Creates the temp site and removes it when the test ends. */
 export function makeSite(t, { ficha = FICHA, files = {}, privado = 'Instituto Inventado\n' } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'practica-test-'));
@@ -144,7 +156,7 @@ export function makeSite(t, { ficha = FICHA, files = {}, privado = 'Instituto In
     mkdirSync(path, { recursive: true });
   }
   writeFileSync(join(root, 'js', 'data.js'), DATA_JS);
-  copyFileSync(TEMPLATE, join(root, 'plantillas', 'ficha.md'));
+  for (const name of ['ficha.md', 'practica.html']) copyFileSync(join(ROOT, 'plantillas', name), join(root, 'plantillas', name));
   if (privado !== null) writeFileSync(join(root, 'evidencias', '.privado.txt'), privado);
   if (ficha !== null) writeFileSync(join(dir, 'ficha.md'), ficha);
   const media = {

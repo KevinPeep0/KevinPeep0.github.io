@@ -21,6 +21,8 @@ test('builds the package', async (t) => {
     `Recursos/practicas/${SLUG}/01_ciclo.mp4`,
     `Recursos/practicas/${SLUG}/01_escena.webp`,
     `Recursos/practicas/${SLUG}/02_programa.webp`,
+    `Recursos/practicas/${SLUG}/compartir.jpg`,
+    `practicas/${SLUG}/index.html`,
     `practicas/${SLUG}/practica.json`,
   ]);
   assert.equal(data.project, 'formacion-plc-s7-1200');
@@ -31,6 +33,17 @@ test('builds the package', async (t) => {
   assert.deepEqual(data.clips, [{
     src: `Recursos/practicas/${SLUG}/01_ciclo.mp4`, w: 1280, h: 720, caption: 'El ciclo completo', duration: 10,
   }]);
+});
+
+test('builds the final page and a local copy of it for review', async (t) => {
+  const site = makeSite(t);
+  const { page } = await preparePractice({ ...site, convert });
+  const final = readFileSync(join(site.dir, '.preparado', 'repo', 'practicas', SLUG, 'index.html'), 'utf8');
+  const local = readFileSync(page, 'utf8');
+  assert.ok(final.includes(`src="../../Recursos/practicas/${SLUG}/01_escena.webp"`));
+  assert.ok(local.includes(`src="repo/Recursos/practicas/${SLUG}/01_escena.webp"`));
+  assert.ok(local.includes('href="../../../css/styles.css"'));
+  assert.ok(final.includes('Formación PLC S7-1200'));
 });
 
 test('removes metadata from clips', async (t) => {
@@ -75,6 +88,14 @@ test('Chrome converts to WebP, limits the size and drops metadata', async () => 
   assert.equal(large.data.toString('latin1', 0, 4), 'RIFF');
   assert.equal(large.data.toString('latin1', 8, 12), 'WEBP');
   assert.ok(!large.data.includes('METADATO-OCULTO'));
+});
+
+test('Chrome makes a JPEG cropped to an exact size', async () => {
+  const crop = { width: 1200, height: 627 };
+  const [share] = await convertImages([{ name: 'a.png', type: 'image/png', data: makePng(500, 900), output: 'image/jpeg', crop }]);
+  assert.deepEqual([share.width, share.height], [1200, 627]);
+  assert.ok(share.data.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])));
+  assert.ok(!share.data.includes('METADATO-OCULTO'));
 });
 
 test('Chrome names the image it cannot read', async () => {
