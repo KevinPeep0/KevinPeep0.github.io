@@ -3,193 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proyectos — Eduardo Gómez</title>
+<title>Proyectos y bitácora · Eduardo Gómez</title>
+<meta name="description" content="Proyectos de automatización industrial, programación e IA de Eduardo Gómez, con la bitácora de avances de cada uno.">
+<meta name="theme-color" content="#0a0d10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230a0d10%22/><text x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22%23ffb020%22 font-family=%22monospace%22 font-weight=%22700%22>EG</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="proyectos.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<nav>
-  <a href="index.html" class="nav-logo">EG<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="index.html#sobre">Sobre mí</a></li>
-    <li><a href="index.html#habilidades">Habilidades</a></li>
-    <li><a href="proyectos.html" class="active">Proyectos</a></li>
-    <li><a href="index.html#contacto">Contacto</a></li>
-  </ul>
-</nav>
-
-<header class="page-header">
-  <div class="breadcrumb">
-    <a href="index.html">Inicio</a> / Portfolio
+<header class="site-head" data-head>
+  <div class="container site-head__inner">
+    <a href="index.html" class="brand" aria-label="Eduardo Gómez, inicio"><span class="brand__mark">EG</span>Eduardo Gómez</a>
+    <nav aria-label="Principal">
+      <ul class="nav-links" id="mobile-menu">
+        <li><a href="proyectos.html" aria-current="page">Proyectos</a></li>
+        <li><a href="index.html#bitacora">Bitácora</a></li>
+        <li><a href="index.html#habilidades">Habilidades</a></li>
+        <li><a href="index.html#trayectoria">Trayectoria</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="site-head__right">
+      <span class="status mono">Disponible</span>
+      <a class="btn btn--sm" href="Recursos/CV_Eduardo_Gomez.pdf" download>Descargar CV</a>
+    </div>
+    <button class="nav-toggle mono" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">Menú</button>
   </div>
-  <h1 class="fade-in">Portfolio de<br>proyectos</h1>
-  <p class="page-subtitle fade-in d1">
-    Proyectos reales de automatización, software e inteligencia artificial. Cada uno representa un escalón en mi trayectoria técnica.
-  </p>
+  <div class="mobile-menu-backdrop" aria-hidden="true"></div>
 </header>
 
-<div class="filters-bar fade-in d2">
-  <span class="filter-label">Filtrar por:</span>
-  <button class="filter-btn active" data-filter="all">Todos</button>
-  <button class="filter-btn" data-filter="automatizacion">Automatización</button>
-  <button class="filter-btn" data-filter="software">Software</button>
-  <button class="filter-btn" data-filter="ia">IA</button>
-  <span class="project-count">Mostrando <span id="count">5</span> proyectos</span>
-</div>
+<main id="main">
+  <section class="page-head">
+    <div class="container">
+      <p class="mono" style="color: var(--amber)"><a href="index.html">Inicio</a> / Proyectos</p>
+      <h1 data-split>Proyectos y bitácora</h1>
+      <p data-rise>Cada proyecto con su estado y el registro de sus avances. Filtra por área: los proyectos que combinan varias aparecen en cada una.</p>
+    </div>
+  </section>
 
-<main class="projects-section">
-  <div class="projects-grid" id="grid">
-
-    <div class="project-card featured wip fade-in d3" data-category="ia">
-      <div class="card-media">
-        <img src="Recursos/Deteccion_personas_objetos.png" alt="Detector de Personas">
-        <div class="wip-badge">En desarrollo</div>
-      </div>
-      <div class="card-content">
-        <span class="card-category ia">Inteligencia Artificial</span>
-        <div class="card-title">Detector de Personas con Cámara</div>
-        <div class="card-desc">
-          Sistema de visión artificial en tiempo real que detecta y reconoce personas mediante cámara. Implementado con Python, OpenCV y modelos de detección de objetos. Proyecto activo que demuestra la convergencia de mis conocimientos en automatización e IA aplicada — el paso lógico desde los sensores industriales hacia la percepción inteligente.
-        </div>
-        <div class="card-tags">
-          <span class="tag">Python</span>
-          <span class="tag">OpenCV</span>
-          <span class="tag">Computer Vision</span>
-          <span class="tag">IA</span>
-          <span class="tag">Udemy 2026</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-date">2026 — En curso</span>
-          <a href="#" class="card-link">Ver progreso →</a>
-        </div>
+  <section class="section section--tight-top" aria-label="Lista de proyectos">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Filtrar proyectos por área" data-filters></div>
+      <p class="mono muted" aria-live="polite" style="margin-bottom: 24px">Mostrando <span id="count">0</span> proyectos</p>
+      <div class="project-list" data-project-list>
+        <noscript><p class="empty">Activa JavaScript para ver la lista de proyectos.</p></noscript>
       </div>
     </div>
-
-
-
-    <div class="project-card" data-category="automatizacion">
-      <div class="card-media">
-        <img src="Recursos/Ur_Tia_portal.png" alt="Comunicación Robot UR">
-      </div>
-      <div class="card-content">
-        <span class="card-category">Automatización</span>
-        <div class="card-title">Comunicación Robot UR</div>
-        <div class="card-desc">
-          Integración y comunicación con robot Universal Robots (UR). Programación de secuencias de movimiento, configuración de protocolos de datos y sincronización con PLC Siemens S7 vía TIA Portal.
-        </div>
-        <div class="card-tags">
-          <span class="tag">UR Script</span>
-          <span class="tag">TIA Portal</span>
-          <span class="tag">S7-1200</span>
-          <span class="tag">Robótica</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-date">2026</span>
-          <a href="#" class="card-link">Ver detalles →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card" data-category="automatizacion">
-      <div class="card-media">
-        <img src="Recursos/Guia_gemma_Portada.jpg" alt="GUIA GEMMA">
-      </div>
-      <div class="card-content">
-        <span class="card-category">Automatización</span>
-        <div class="card-title">GUIA GEMMA — Control de Autómata</div>
-        <div class="card-desc">
-          Implementación completa de la metodología GEMMA (Guide d'Etude des Modes de Marche et d'Arrêt) para la gestión de los modos de marcha y parada de un sistema automatizado. Incluye periferia descentralizada y comunicación entre módulos.
-        </div>
-        <div class="card-tags">
-          <span class="tag">TIA Portal</span>
-          <span class="tag">GEMMA</span>
-          <span class="tag">PLC S7</span>
-          <span class="tag">Ladder / SCL</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-date">2026</span>
-          <a href="#" class="card-link">Ver detalles →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card" data-category="automatizacion">
-      <div class="card-media">⚡</div>
-      <div class="card-content">
-        <span class="card-category">Automatización</span>
-        <div class="card-title">Convertidor Estándar — Variador</div>
-        <div class="card-desc">
-          Configuración e integración de variadores de frecuencia con controladores PLC. Implementación de rampas de aceleración, control de velocidad y protocolos de comunicación industrial.
-        </div>
-        <div class="card-tags">
-          <span class="tag">TIA Portal</span>
-          <span class="tag">Variador</span>
-          <span class="tag">Profibus</span>
-          <span class="tag">Control</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-date">2026</span>
-          <a href="#" class="card-link">Ver detalles →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card" data-category="automatizacion">
-      <div class="card-media">🚪</div>
-      <div class="card-content">
-        <span class="card-category">Automatización</span>
-        <div class="card-title">Puerta Automática 2.0</div>
-        <div class="card-desc">
-          Sistema automatizado de control de acceso con sensores de presencia, lógica de seguridad y control de motor. Programado en TIA Portal con gestión de estados y alarmas integrada.
-        </div>
-        <div class="card-tags">
-          <span class="tag">TIA Portal</span>
-          <span class="tag">Sensores</span>
-          <span class="tag">HMI</span>
-          <span class="tag">Seguridad</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-date">2026</span>
-          <a href="#" class="card-link">Ver detalles →</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
+  </section>
 </main>
 
-<a href="index.html" class="back-link">← Volver al inicio</a>
-
-<footer>
-  <span>© 2026 Eduardo Gómez — Tarragona, España</span>
-  <span>Automatización & Robótica · Industria 4.0</span>
+<footer class="site-foot">
+  <div class="container site-foot__inner mono">
+    <span>© 2026 Eduardo Gómez · Tarragona</span>
+    <a href="index.html">Volver al inicio</a>
+  </div>
 </footer>
 
-<script>
-  const btns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.project-card');
-  const countEl = document.getElementById('count');
-
-  btns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      btns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.dataset.filter;
-      let visible = 0;
-
-      cards.forEach(card => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('hidden', !match);
-        if (match) visible++;
-      });
-
-      countEl.textContent = visible;
-    });
-  });
-</script>
-
+<script src="js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/render.js"></script>
+<script src="js/proyectos.js"></script>
+<script src="js/motion.js" defer></script>
 </body>
 </html>
