@@ -29,19 +29,23 @@ Abrir `index.html` o `proyectos.html` en el navegador. No hay servidor ni linter
 | `index.html`, `proyectos.html` | Portada y lista completa de proyectos con su bitácora |
 | `css/styles.css` | Estilos de las dos páginas |
 | `js/data.js` | Contenido: áreas, proyectos, posts y certificaciones. Se edita a mano |
+| `js/practicas.js` | Prácticas publicadas. **Generado** por `publicar.mjs`: no editar a mano |
 | `js/store.js` | Carga los datos: Supabase si está configurado; si no, `data.js` |
 | `js/config.js` | URL y clave pública de Supabase. Ahora vacías |
 | `js/render.js` | Crea tarjetas, bitácora, filtros y visor de imágenes |
 | `js/home.js`, `js/proyectos.js` | Arranque de cada página |
+| `js/practica.js` | Índice y clips de la página de una práctica. Opcional: la página funciona sin él |
 | `js/site.js`, `js/motion.js` | Menú y cabecera; animaciones con GSAP |
 | `Recursos/` | Imágenes, logos y CV |
 | `plantillas/ficha.md` | Plantilla de la ficha de una práctica de PLC |
+| `plantillas/practica.html` | Plantilla de la página de una práctica |
+| `practicas/<slug>/` | Página y datos de cada práctica. Generado: no editar a mano |
 | `herramientas/practicas/` | Validar, preparar y publicar prácticas. Node 24 sin dependencias, y Chrome |
 | `admin/`, `supabase/` | Panel de edición y esquema SQL. Sin uso por ahora |
 
 ## Flujo de datos
 
-`js/data.js` → `window.SiteData` → `Store.load()` → `js/render.js`
+`js/data.js` → `window.SiteData` → `js/practicas.js` añade las prácticas → `Store.load()` → `js/render.js`
 
 - Un post apunta a su proyecto con `project: '<slug>'`.
 - El primer proyecto de `data.js` es la tarjeta destacada de la portada.
@@ -59,12 +63,14 @@ Cada práctica se prepara en local, en `evidencias/<slug>/`:
 Herramientas, en este orden:
 
 1. `node herramientas/practicas/validar.mjs evidencias/<slug>`: lista todos los errores y avisos.
-2. `node herramientas/practicas/preparar.mjs evidencias/<slug>`: crea `.preparado/` con los archivos finales, `vista-previa.html` y la huella.
-3. `node herramientas/practicas/publicar.mjs evidencias/<slug> --huella <sha>`: copia al repo solo lo aprobado. No hace commit ni push.
+2. `node herramientas/practicas/preparar.mjs evidencias/<slug>`: crea `.preparado/` con los archivos finales, `vista-previa.html` (textos y lista de archivos), `pagina.html` (la página con su diseño) y la huella.
+3. `node herramientas/practicas/publicar.mjs evidencias/<slug> --huella <sha>`: copia al repo solo lo aprobado y regenera `js/practicas.js`. No hace commit ni push.
 
 `evidencias/.privado.txt` es la lista local de nombres que deben dar aviso, uno por línea.
 
-La página por práctica, el proyecto padre `formacion-plc-s7-1200` y la skill `/publicar-practica` todavía no existen. Hasta entonces no se publica ninguna práctica.
+En las listas, una primera frase corta (hasta 45 caracteres) seguida de más texto sale en negrita.
+
+La skill `/publicar-practica` todavía no existe. Hasta entonces no se publica ninguna práctica.
 
 ## Supabase (opción futura)
 
