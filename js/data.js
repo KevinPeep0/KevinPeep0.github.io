@@ -49,7 +49,7 @@ window.SiteData = Object.freeze({
       slug: 'formacion-plc-s7-1200',
       code: 'PRJ-06',
       title: 'Formación PLC S7-1200',
-      summary: 'Serie de prácticas de PLC con TIA Portal, PLCSIM y Factory I/O sobre un S7-1200: el reto, cómo lo resolví, los problemas que aparecieron y cómo comprobé el resultado.',
+      summary: 'Prácticas personales de PLC Siemens S7-1200, de menos a más: de un marcha-paro con enclavamientos a contadores, temporizadores y máquinas de estados. Simulado con PLCSIM y Factory I/O, y documentado como en planta: problema, causa, solución y comprobación.',
       areas: ['automatizacion', 'programacion'],
       status: 'wip',
       year: 2026,
