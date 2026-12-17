@@ -33,6 +33,32 @@ test('rejects files that are not a readable MP4', () => {
   assert.throws(() => probeMp4(makeMp4({ seconds: 0 })), /duración/);
 });
 
+test('rejects boxes nested without end', () => {
+  let nested = box('moov');
+  for (let depth = 0; depth < 5000; depth += 1) nested = box('moov', nested);
+  assert.throws(() => probeMp4(Buffer.concat([box('ftyp'), nested])), /MP4/);
+});
+
+test('clears dates, program names and unknown boxes at any level', () => {
+  const dated = Buffer.alloc(100, 0x11);
+  dated.fill(0, 0, 4);
+  const handler = Buffer.concat([Buffer.alloc(8), Buffer.from('vide'), Buffer.alloc(12), Buffer.from('PC-OCULTO\0')]);
+  const inner = box('minf', box('udta', Buffer.from('GPS-OCULTO')), box('stbl', box('stsd', Buffer.from('CODEC')), box('xtra', Buffer.from('OCULTO'))));
+  const clean = stripMp4Metadata(Buffer.concat([
+    box('ftyp'),
+    box('moov', box('mvhd', dated), box('trak', box('tkhd', dated), box('mdia', box('mdhd', dated), box('hdlr', handler), inner))),
+  ]));
+
+  assert.ok(!clean.toString('latin1').includes('OCULTO'));
+  assert.ok(clean.includes('CODEC'));
+  assert.deepEqual(probeMp4(clean).handlers, ['vide']);
+  for (const type of ['mvhd', 'tkhd', 'mdhd']) {
+    const start = clean.indexOf(type) + 4;
+    assert.ok(clean.subarray(start + 4, start + 12).every((byte) => byte === 0), type);
+    assert.equal(clean[start + 12], 0x11, type);
+  }
+});
+
 test('clears metadata without moving the video data', () => {
   const original = makeMp4();
   const clean = stripMp4Metadata(original);

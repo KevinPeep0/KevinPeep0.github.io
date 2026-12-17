@@ -29,6 +29,13 @@ const BLOCKED = [
   ['Google key', glue('AI', 'za', 'a'.repeat(35))],
   ['JWT', glue('ey', 'JhbGciOiJI', '.ey', 'JzdWIiOiIx', '.abcdefghijk')],
   ['service_role', 'la service_role del proyecto'],
+  ['email with a full-width dot', 'nombre@example。com'],
+  ['IBAN', 'ES91 2100 0418 4502 0005 1332'],
+  ['network share', '\\\\SERVIDOR01\\comun'],
+  ['password in a sentence', 'la contraseña es hola1234'],
+  ['bearer token', 'Authorization: Bearer abcdefgh12345678'],
+  ['signed URL', 'https://example.com/a?sig=abc'],
+  ['Slack webhook', glue('https://hooks.', 'slack.com/services/T0/B0/x')],
   ['private key', glue('-----BEGIN ', 'PRIVATE KEY-----')],
 ];
 for (const [name, text] of BLOCKED) {
@@ -57,6 +64,7 @@ test('leaves ordinary PLC text alone', () => {
 
 const WARNED = [
   ['IP address', 'PLC en 192.168.0.1'],
+  ['MAC address', 'Interfaz 00:1A:2B:3C:4D:5E'],
   ['Siemens AG', 'Manual de Siemens AG'],
   ['SCE', 'Guía SCE 031'],
   ['copyright sign', '© 2020'],
@@ -70,6 +78,12 @@ for (const [name, text] of WARNED) {
     assert.equal(warnings[0].line, 1);
   });
 }
+
+test('stays fast on very long lines', () => {
+  const start = performance.now();
+  scanText('a'.repeat(80_000));
+  assert.ok(performance.now() - start < 500);
+});
 
 test('matches private terms as whole words only', () => {
   assert.deepEqual(scanText('Una analítica', ['Ana']).warnings, []);

@@ -72,6 +72,27 @@ for (const [name, files, pattern] of FILE_CASES) {
   test(`blocks: ${name}`, (t) => assertBlocked(makeSite(t, { files }), pattern));
 }
 
+const SPLIT_CASES = [
+  ['phone', 'Llama al 612 345\n678.', /teléfono/],
+  ['password', 'La contraseña:\nhola.', /contraseña/],
+  ['phone in a list', '- Llama al 612 345\n  678.', /teléfono/],
+];
+for (const [name, text, pattern] of SPLIT_CASES) {
+  test(`blocks a ${name} split over two lines`, (t) => {
+    assertBlocked(makeSite(t, { ficha: swap(FICHA, 'A filtrar rebotes.', text) }), pattern);
+  });
+}
+
+test('warns about a private term split over two lines', (t) => {
+  const ficha = swap(FICHA, 'A filtrar rebotes.', 'En el Instituto\nInventado.');
+  assert.equal(validatePractice(makeSite(t, { ficha })).warnings.length, 1);
+});
+
+test('reports data found in one line only once', (t) => {
+  const ficha = swap(FICHA, 'A filtrar rebotes.', 'Dudas a nombre@example.com');
+  assert.equal(validatePractice(makeSite(t, { ficha })).errors.length, 1);
+});
+
 test('blocks a clip of 51 MB', (t) => {
   const site = makeSite(t);
   truncateSync(join(site.dir, CLIP), 51 * 1024 * 1024);
