@@ -1,6 +1,7 @@
 // The prepared package and its fingerprint.
 //   .preparado/repo/             files for the repository, with their final paths
-//   .preparado/vista-previa.html what Kevin reviews
+//   .preparado/vista-previa.html text, media and file list to review
+//   .preparado/pagina.html       the final page, with paths that work from here
 //   .preparado/origen.json       hashes of the ficha and media it was built from
 //   .preparado/huella.txt        fingerprint of everything above
 import { createHash } from 'node:crypto';
@@ -10,6 +11,7 @@ import { join, relative, sep } from 'node:path';
 export const PACKAGE_DIR = '.preparado';
 export const REPO_PREFIX = 'repo/';
 export const PREVIEW_FILE = 'vista-previa.html';
+export const LOCAL_PAGE_FILE = 'pagina.html';
 export const SOURCES_FILE = 'origen.json';
 export const FINGERPRINT_FILE = 'huella.txt';
 

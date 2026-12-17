@@ -1,10 +1,7 @@
 // Local review page: complete text, media and file list. Plain on purpose;
-// the final design arrives with plantillas/practica.html.
-import { MB, formatIssue } from './comun.mjs';
-import { REPO_PREFIX } from './paquete.mjs';
-
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ESCAPES[char]);
+// the final design is in pagina.html, next to it.
+import { MB, escapeHtml as escape, formatIssue } from './comun.mjs';
+import { LOCAL_PAGE_FILE, REPO_PREFIX } from './paquete.mjs';
 
 export function formatSize(bytes) {
   return bytes < MB ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / MB).toFixed(1)} MB`;
@@ -55,6 +52,7 @@ dt { font-weight: 600; }
 </head>
 <body>
 <h1>${escape(data.title)}</h1>
+<p><a href="${LOCAL_PAGE_FILE}">Ver la página con su diseño final</a></p>
 ${warnings.length ? `<div class="warnings">${section('Avisos', list('ul', warnings.map(formatIssue)))}</div>` : ''}
 ${renderFacts(data)}
 ${section('Resumen', summary)}
@@ -62,6 +60,7 @@ ${section('Portada', renderImage(data.cover))}
 ${texts.join('\n')}
 ${section('Capturas', data.captures.map(renderImage).join('') || '<p>Solo la portada.</p>')}
 ${section('Clips', data.clips.map(renderClip).join('') || '<p>Sin clips.</p>')}
+${section('Imagen al compartir el enlace', `<img src="${escape(REPO_PREFIX + data.share.src)}" width="${data.share.w}" height="${data.share.h}" alt="">`)}
 ${section('Archivos que se publicarán', list('ul', files.map(({ path, size }) => `${path} (${formatSize(size)})`)))}
 </body>
 </html>

@@ -2,11 +2,11 @@
 // Usage: node herramientas/practicas/validar.mjs evidencias/<slug>
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { runInNewContext } from 'node:vm';
 import { MB, ROOT, formatIssues, isSlug, practiceDir, runCli, slugFromArg } from './comun.mjs';
 import { parseFicha } from './ficha.mjs';
 import { imageType, probeMp4 } from './medios.mjs';
 import { scanText } from './sensibles.mjs';
+import { readSiteData } from './sitio.mjs';
 
 const TITLE_MAX = 160;
 const SUMMARY_MAX = 1200;
@@ -25,13 +25,6 @@ const MIN_FRAGMENT = 15;
 
 const length = (text) => [...text].length;
 const stem = (file) => file.replace(/\.[^.]+$/, '').toLowerCase();
-
-/** data.js is the site's own file; it only assigns window.SiteData. */
-function readSiteData(root) {
-  const window = {};
-  runInNewContext(readFileSync(join(root, 'js', 'data.js'), 'utf8'), { window });
-  return { areas: Object.keys(window.SiteData.areas), projects: window.SiteData.projects.map((project) => project.slug) };
-}
 
 function readPrivateTerms(root) {
   const path = join(root, 'evidencias', '.privado.txt');
@@ -52,11 +45,11 @@ function checkMeta(meta, slug, site) {
       || (value !== slug && `El slug debe ser igual que la carpeta («${slug}»).`),
     titulo: (value) => length(value) > TITLE_MAX && `El título tiene ${length(value)} caracteres (máximo ${TITLE_MAX}).`,
     fecha: (value) => !isRealDate(value) && 'La fecha debe existir y tener el formato AAAA-MM-DD.',
-    areas: (value) => (value.some((area) => !site.areas.includes(area)) || new Set(value).size < value.length)
-      && `Área no válida o repetida. Opciones: ${site.areas.join(', ')}.`,
+    areas: (value) => (value.some((area) => !Object.hasOwn(site.areas, area)) || new Set(value).size < value.length)
+      && `Área no válida o repetida. Opciones: ${Object.keys(site.areas).join(', ')}.`,
     estado: (value) => !['done', 'wip'].includes(value) && 'El estado debe ser done o wip.',
     idioma: (value) => value !== 'es' && 'El idioma debe ser es.',
-    proyecto_padre: (value) => value !== NO_PARENT && !site.projects.includes(value)
+    proyecto_padre: (value) => value !== NO_PARENT && !Object.hasOwn(site.projects, value)
       && `El proyecto padre «${value}» no existe en js/data.js.`,
   };
   return Object.entries(rules).flatMap(([key, check]) => {

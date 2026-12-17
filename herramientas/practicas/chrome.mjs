@@ -1,4 +1,4 @@
-// Converts images to WebP with the installed Chrome, running hidden.
+// Converts images to WebP (or JPEG) with the installed Chrome, running hidden.
 // Redrawing the pixels on a canvas also drops all metadata (EXIF, GPS, author).
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
@@ -6,10 +6,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const MAX_SIDE = 1920;
+const BACKGROUND = '#0a0d10'; // Site background, for transparent images saved as JPEG.
 const QUALITY = 0.9; // High: captures contain small text.
 const TIMEOUT_MS = 30_000;
 
-function findChrome() {
+export function findChrome() {
   const bases = [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA];
   const candidates = [
     process.env.CHROME_PATH,
@@ -75,18 +76,24 @@ async function connect(endpoint) {
 
 /** Runs inside the page: it is sent to Chrome as source code. */
 /* node:coverage disable */
-async function convertInPage(base64, type, maxSide, quality) {
+async function convertInPage(base64, type, { maxSide, quality, output, crop, background }) {
   const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
   const bitmap = await createImageBitmap(new Blob([bytes], { type }));
-  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
-  const width = Math.max(1, Math.round(bitmap.width * scale));
-  const height = Math.max(1, Math.round(bitmap.height * scale));
+  const scale = crop
+    ? Math.max(crop.width / bitmap.width, crop.height / bitmap.height)
+    : Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+  const drawn = { width: Math.max(1, Math.round(bitmap.width * scale)), height: Math.max(1, Math.round(bitmap.height * scale)) };
+  const { width, height } = crop ?? drawn;
   const canvas = new OffscreenCanvas(width, height);
   const context = canvas.getContext('2d');
   context.imageSmoothingQuality = 'high';
-  context.drawImage(bitmap, 0, 0, width, height);
-  const blob = await canvas.convertToBlob({ type: 'image/webp', quality });
-  if (blob.type !== 'image/webp') throw new Error('Chrome no ha generado un WebP.');
+  if (output === 'image/jpeg') {
+    context.fillStyle = background;
+    context.fillRect(0, 0, width, height);
+  }
+  context.drawImage(bitmap, (width - drawn.width) / 2, (height - drawn.height) / 2, drawn.width, drawn.height);
+  const blob = await canvas.convertToBlob({ type: output, quality });
+  if (blob.type !== output) throw new Error('Chrome no ha generado el formato pedido.');
   const url = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
@@ -97,8 +104,9 @@ async function convertInPage(base64, type, maxSide, quality) {
 }
 /* node:coverage enable */
 
-async function convertOne(client, sessionId, { name, type, data }) {
-  const args = [data.toString('base64'), type, MAX_SIDE, QUALITY].map((arg) => JSON.stringify(arg)).join(',');
+async function convertOne(client, sessionId, { name, type, data, output = 'image/webp', crop = null }) {
+  const options = { maxSide: MAX_SIDE, quality: QUALITY, output, crop, background: BACKGROUND };
+  const args = [data.toString('base64'), type, options].map((arg) => JSON.stringify(arg)).join(',');
   const evaluation = client.send('Runtime.evaluate', {
     expression: `(${convertInPage})(${args})`,
     awaitPromise: true,
@@ -124,7 +132,8 @@ async function stopChrome(chrome, profile) {
 }
 
 /**
- * @param {{ name: string, type: string, data: Buffer }[]} images
+ * @param {{ name: string, type: string, data: Buffer, output?: string, crop?: {width: number, height: number} }[]} images
+ *   crop: exact size to fill; without it the image only shrinks to fit
  * @returns {Promise<{ data: Buffer, width: number, height: number }[]>}
  */
 export async function convertImages(images) {

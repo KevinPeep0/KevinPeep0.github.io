@@ -4,12 +4,14 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT, formatIssues, practiceDir, runCli, slugFromArg } from './comun.mjs';
+import { writeIndex } from './indice.mjs';
 import { REPO_PREFIX, SOURCES_FILE, fingerprintOf, mediaPath, pagePath, readPackage, sha256 } from './paquete.mjs';
 import { validatePractice } from './validar.mjs';
 
 const USAGE = 'node herramientas/practicas/publicar.mjs evidencias/<slug> --huella <sha256>';
 const REDO = 'Vuelve a preparar la práctica y a revisar la vista previa.';
-const MEDIA_NAME = /^[\w-]+\.(?:webp|mp4)$/;
+const MEDIA_NAME = /^[\w-]+\.(?:webp|mp4|jpg)$/;
+const PAGE_FILES = ['index.html', 'practica.json'];
 
 function assertApproved(files, fingerprint) {
   if (!files) throw new Error('No hay nada preparado: ejecuta antes preparar.mjs.');
@@ -27,7 +29,8 @@ function assertSourcesUnchanged(dir, files) {
 
 function isAllowed(path, slug) {
   const [folder, name] = [dirname(path), path.slice(path.lastIndexOf('/') + 1)];
-  return (folder === mediaPath(slug) && MEDIA_NAME.test(name)) || path === `${pagePath(slug)}/practica.json`;
+  return (folder === mediaPath(slug) && MEDIA_NAME.test(name))
+    || (folder === pagePath(slug) && PAGE_FILES.includes(name));
 }
 
 function selectFiles(files, slug) {
@@ -63,8 +66,9 @@ export function publishPractice({ root = ROOT, slug, fingerprint }) {
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), data);
   }
-  const written = selected.map(([path]) => path);
-  return { written, removed: removeStale(root, slug, written) };
+  const paths = selected.map(([path]) => path);
+  const removed = removeStale(root, slug, paths);
+  return { written: [...paths, writeIndex(root)], removed };
 }
 
 if (import.meta.main) {

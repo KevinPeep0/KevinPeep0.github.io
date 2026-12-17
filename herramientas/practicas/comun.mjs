@@ -25,6 +25,12 @@ export function slugFromArg(arg, usage) {
   return slug;
 }
 
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+export function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ESCAPES[char]);
+}
+
 export function formatIssue({ line, message }) {
   return line ? `Línea ${line}: ${message}` : message;
 }

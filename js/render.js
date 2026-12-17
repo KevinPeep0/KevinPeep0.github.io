@@ -4,7 +4,7 @@
 
 (function () {
   const STATUS = { wip: 'En desarrollo', done: 'Completado' };
-  const DATE_FMT = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+  const DATE_FMT = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); // Post dates have no time.
   const EMBED_HOSTS = ['www.youtube-nocookie.com', 'www.youtube.com', 'youtube.com', 'youtu.be', 'player.vimeo.com', 'vimeo.com'];
 
   /** Create an element with props and children (strings become text nodes). */
@@ -26,7 +26,7 @@
   /** Relative paths and https URLs only. */
   function safeUrl(url) {
     if (typeof url !== 'string' || !url) return null;
-    if (/^(Recursos\/|\.\/|\/)[^:]*$/.test(url)) return url;
+    if (/^(?:Recursos\/|practicas\/|\.\/|\/(?![\/\\]))[^:]*$/.test(url)) return url;
     try {
       const u = new URL(url);
       return u.protocol === 'https:' ? u.href : null;
@@ -127,11 +127,13 @@
     return list.length;
   }
 
-  /** A post card: first media large, the rest as thumbnails; all open the viewer. */
+  /** A post card: first media large, the rest as thumbnails; all open the viewer.
+   *  With its own page (post.url) the card links there instead of showing thumbnails. */
   function postCard(post, projectTitle) {
     const media = (post.media || []).filter((m) => mediaNode(m));
     const first = media[0];
     const date = formatDate(post.date);
+    const url = safeUrl(post.url);
     const kind = first ? ({ image: 'Foto', video: 'Vídeo', embed: 'Vídeo' }[first.type] || '') : 'Nota';
     const openAt = (i) => () => Viewer.open(media, i, post.title);
 
@@ -143,13 +145,15 @@
       lead = mediaBox(first);
     }
 
-    const thumbs = media.length > 1 ? el('div', { class: 'thumbs' }, media.slice(1, 5).map((m, i) => {
+    const thumbs = media.length > 1 && !url ? el('div', { class: 'thumbs' }, media.slice(1, 5).map((m, i) => {
       const b = el('button', { type: 'button', class: 'thumb', 'aria-label': `Abrir elemento ${i + 2} de ${media.length}` },
         m.type === 'image' ? mediaNode(m) : el('span', { class: 'thumb__play mono', text: 'Vídeo' }),
         i === 3 && media.length > 5 ? el('span', { class: 'thumb__more mono', text: `+${media.length - 5}` }) : null);
       b.addEventListener('click', openAt(i + 1));
       return b;
     })) : null;
+
+    const time = date ? el('time', { class: 'mono', datetime: post.date, text: date }) : null;
 
     return el('article', { class: 'card post', 'data-reveal': '' },
       lead,
@@ -158,9 +162,9 @@
           el('span', { class: 'post__project', text: projectTitle || '' }),
           el('span', { text: media.length > 1 ? `${kind} · ${media.length}` : kind })),
         el('h3', { text: post.title }),
-        post.body ? el('p', { class: 'card__desc', text: post.body }) : null,
+        post.body ? el('p', { class: url ? 'card__desc card__desc--short' : 'card__desc', text: post.body }) : null,
         thumbs,
-        date ? el('time', { class: 'mono', datetime: post.date, text: date }) : null));
+        url ? el('div', { class: 'card__foot' }, time, el('a', { class: 'link-arrow', href: url, text: 'Leer la práctica' })) : time));
   }
 
   function projectTitles() {
