@@ -18,7 +18,9 @@ GitHub Pages publica la raíz de `main`. `.nojekyll` hace que sirva los archivos
 
 ## Previsualizar
 
-Abrir `index.html` o `proyectos.html` en el navegador. No hay servidor, linter ni tests.
+Abrir `index.html` o `proyectos.html` en el navegador. No hay servidor ni linter. Solo tienen tests las herramientas de prácticas:
+
+`node --test "herramientas/practicas/*.test.mjs"`
 
 ## Estructura
 
@@ -34,6 +36,7 @@ Abrir `index.html` o `proyectos.html` en el navegador. No hay servidor, linter n
 | `js/site.js`, `js/motion.js` | Menú y cabecera; animaciones con GSAP |
 | `Recursos/` | Imágenes, logos y CV |
 | `plantillas/ficha.md` | Plantilla de la ficha de una práctica de PLC |
+| `herramientas/practicas/` | Validar, preparar y publicar prácticas. Node 24 sin dependencias, y Chrome |
 | `admin/`, `supabase/` | Panel de edición y esquema SQL. Sin uso por ahora |
 
 ## Flujo de datos
@@ -53,7 +56,15 @@ Cada práctica se prepara en local, en `evidencias/<slug>/`:
 - `capturas/`: PNG o JPG, todas con texto alternativo en la ficha
 - `clips/`: MP4 sin sonido, de 5 a 15 s y menos de 50 MB (mejor menos de 10)
 
-La validación, la conversión a WebP, la página por práctica y la skill `/publicar-practica` todavía no existen. Hasta entonces no se publica ninguna práctica.
+Herramientas, en este orden:
+
+1. `node herramientas/practicas/validar.mjs evidencias/<slug>`: lista todos los errores y avisos.
+2. `node herramientas/practicas/preparar.mjs evidencias/<slug>`: crea `.preparado/` con los archivos finales, `vista-previa.html` y la huella.
+3. `node herramientas/practicas/publicar.mjs evidencias/<slug> --huella <sha>`: copia al repo solo lo aprobado. No hace commit ni push.
+
+`evidencias/.privado.txt` es la lista local de nombres que deben dar aviso, uno por línea.
+
+La página por práctica, el proyecto padre `formacion-plc-s7-1200` y la skill `/publicar-practica` todavía no existen. Hasta entonces no se publica ninguna práctica.
 
 ## Supabase (opción futura)
 
