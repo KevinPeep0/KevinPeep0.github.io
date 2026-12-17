@@ -70,7 +70,9 @@ Herramientas, en este orden:
 
 En las listas, una primera frase corta (hasta 45 caracteres) seguida de más texto sale en negrita.
 
-La skill `/publicar-practica` todavía no existe. Hasta entonces no se publica ninguna práctica.
+Para publicar, Kevin lanza `/publicar-practica evidencias/<slug>`: encadena las tres herramientas, la revisión de capturas y textos, la vista previa, su «sí» y el pull request. Con `--local` hace una prueba sin subir nada. El subagente `revisor-fichas` propone cambios de redacción, pero no edita.
+
+No publicar prácticas por otra vía.
 
 ## Supabase (opción futura)
 
