@@ -1,0 +1,9 @@
+# Configuración local: nunca se sube
+.claude/settings*.json
+.mcp.json
+
+# Herramientas locales
+.claude/
+CLAUDE.md
+.hallmark/
+.unlighthouse/

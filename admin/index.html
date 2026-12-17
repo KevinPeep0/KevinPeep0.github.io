@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Panel de edición · Eduardo Gómez</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230a0d10%22/><text x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22%23ffb020%22 font-family=%22monospace%22 font-weight=%22700%22>EG</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<header class="site-head">
+  <div class="container site-head__inner">
+    <a href="../index.html" class="brand" aria-label="Volver a la web"><span class="brand__mark">EG</span>Panel de edición</a>
+  </div>
+</header>
+
+<main id="app" class="admin-main">
+  <div class="container admin-narrow"><p class="muted">Cargando…</p></div>
+  <noscript><div class="container admin-narrow"><p class="empty">El panel necesita JavaScript.</p></div></noscript>
+</main>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/media.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

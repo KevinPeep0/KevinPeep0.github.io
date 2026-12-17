@@ -3,263 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eduardo Gómez — Automatización & Desarrollo</title>
+<title>Eduardo Gómez · Automatización industrial y software</title>
+<meta name="description" content="Técnico en automatización y robótica industrial: PLC Siemens, SCADA, robots UR, Python y visión artificial. Tarragona, España.">
+<meta property="og:title" content="Eduardo Gómez · Automatización industrial y software">
+<meta property="og:description" content="Programo las máquinas y el software que las hace pensar. PLC, SCADA, robots UR, Python y visión artificial.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kevinpeep0.github.io/Recursos/Deteccion_personas_objetos.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230a0d10%22/><text x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22%23ffb020%22 font-family=%22monospace%22 font-weight=%22700%22>EG</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="index.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<nav>
-  <a href="index.html" class="nav-logo">EG<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="#sobre">Sobre mí</a></li>
-    <li><a href="#habilidades">Habilidades</a></li>
-    <li><a href="#proyectos-dest">Proyectos</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-    <li><a href="proyectos.html">Portfolio →</a></li>
-  </ul>
-</nav>
-<section id="hero">
-  <div class="hero-grid-line"></div>
-  <div class="hero-content">
-    <div class="hero-tag fade-in">Disponible para nuevas oportunidades</div>
-    <h1 class="fade-in delay-1">Eduardo<br><span class="line2">Gómez</span></h1>
-    <p class="hero-subtitle fade-in delay-2">
-      <strong>Automatización & Robótica Industrial</strong> · PLC, SCADA, Python.<br>
-      Conectando el mundo físico con el digital — desde un autómata hasta una aplicación con IA.
-    </p>
-    <div class="hero-buttons fade-in delay-3">
-      <a href="proyectos.html" class="btn-primary">Ver proyectos →</a>
-      <a href="kevinpeep0.github.io/Recursos/Curriculum_Eduardo_Gomez.pdf" class="btn-secondary" download>Descargar CV</a>    </div>
-    <div class="hero-stats fade-in delay-4">
-      <div class="stat-item">
-        <span class="stat-number">2+</span>
-        <span class="stat-label">años experiencia</span>
+<header class="site-head" data-head>
+  <div class="container site-head__inner">
+    <a href="index.html" class="brand" aria-label="Eduardo Gómez, inicio"><span class="brand__mark">EG</span>Eduardo Gómez</a>
+    <nav aria-label="Principal">
+      <ul class="nav-links" id="mobile-menu">
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#bitacora">Bitácora</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="site-head__right">
+      <span class="status mono">Disponible</span>
+      <a class="btn btn--sm" href="Recursos/CV_Eduardo_Gomez.pdf" download>Descargar CV</a>
+    </div>
+    <button class="nav-toggle mono" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">Menú</button>
+  </div>
+  <div class="mobile-menu-backdrop" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div>
+      <p class="hero__label mono">// Automatización · Robótica · Software</p>
+      <h1 id="hero-title" data-split>Programo las máquinas y el software que las hace pensar.</h1>
+      <p class="hero__lead" data-rise>Técnico en automatización y robótica industrial. PLC Siemens, SCADA, robots UR, Python y visión artificial.</p>
+      <div class="hero__actions" data-rise>
+        <a href="#proyectos" class="btn btn--primary">Ver proyectos</a>
+        <a href="#bitacora" class="btn">Ver bitácora</a>
       </div>
-      <div class="stat-item">
-        <span class="stat-number">10+</span>
-        <span class="stat-label">proyectos</span>
+      <dl class="stats" data-rise>
+        <div><dt class="mono">Años de experiencia</dt><dd data-count="2" data-suffix="+">2+</dd></div>
+        <div><dt class="mono">Proyectos</dt><dd data-count="10" data-suffix="+">10+</dd></div>
+        <div><dt class="mono">Idiomas</dt><dd data-count="3">3</dd></div>
+      </dl>
+    </div>
+
+    <figure class="panel brackets hud" data-hud>
+      <figcaption class="panel__bar mono"><span>CAM_01 · Detección de personas</span><span class="live">Live</span></figcaption>
+      <div class="feed">
+        <img src="Recursos/Deteccion_personas_objetos.jpg" width="1600" height="800" alt="Proyecto de visión artificial detectando una persona con la webcam" fetchpriority="high">
+        <span class="feed__scan" aria-hidden="true"></span>
       </div>
-      <div class="stat-item">
-        <span class="stat-number">3</span>
-        <span class="stat-label">idiomas</span>
+      <dl class="readouts">
+        <div><dt class="mono">PLC</dt><dd>Siemens S7</dd></div>
+        <div><dt class="mono">Robot</dt><dd>Universal Robots</dd></div>
+        <div><dt class="mono">Visión</dt><dd>Python + OpenCV</dd></div>
+      </dl>
+    </figure>
+  </div>
+</section>
+
+<section class="strip" aria-label="Tecnologías que uso">
+  <div class="container strip__inner">
+    <p class="strip__label mono">Stack que uso</p>
+    <span class="strip__item strip__item--wordmark"><img src="Recursos/logos/siemens.svg" width="120" height="22" alt="Siemens"></span>
+    <span class="strip__item">Universal Robots</span>
+    <span class="strip__item">WinCC / TIA Portal</span>
+    <span class="strip__item"><img src="Recursos/logos/python.svg" width="24" height="24" alt="">Python</span>
+    <span class="strip__item"><img src="Recursos/logos/opencv.svg" width="24" height="24" alt="">OpenCV</span>
+    <span class="strip__item"><img src="Recursos/logos/nodered.svg" width="24" height="24" alt="">Node-RED</span>
+  </div>
+</section>
+
+<section id="sobre" class="section about">
+  <div class="container about__grid">
+    <div class="panel brackets operator" data-reveal>
+      <img class="operator__photo" src="Recursos/FotoKevin.png" width="450" height="554" alt="Eduardo Gómez" loading="lazy">
+      <div class="operator__data">
+        <p class="mono">ID · EG-01</p>
+        <dl>
+          <div><dt class="mono">Operador</dt><dd>Eduardo Gómez</dd></div>
+          <div><dt class="mono">Rol</dt><dd>Automatización + software</dd></div>
+          <div><dt class="mono">Base</dt><dd>Tarragona, España</dd></div>
+          <div><dt class="mono">Idiomas</dt><dd>3</dd></div>
+          <div><dt class="mono">Estado</dt><dd class="is-ok">Disponible</dd></div>
+        </dl>
       </div>
     </div>
-  </div>
-<div class="hero-visual fade-in delay-2">
-    <div class="photo-frame">
-      <div class="photo-placeholder">
-        <img src="Recursos/FotoKevin.png" alt="Foto de Eduardo Gómez">
-      </div>
+    <div class="about__text">
+      <p class="mono" style="color: var(--amber)">00 / Sobre mí</p>
+      <h2 data-split>Nunca doy nada por perfecto.</h2>
+      <p data-reveal>Empecé en ingeniería de software, pero necesitaba ver el impacto de lo que construía. Un autómata que mueve una línea de producción, un PLC que toma decisiones en tiempo real: eso es tangible.</p>
+      <p data-reveal>Busco un rol híbrido donde pueda estar tanto en el arranque de una máquina como detrás de un editor de código.</p>
     </div>
   </div>
 </section>
+
+<section id="proyectos" class="section section--tight-top" aria-labelledby="proyectos-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-head__label mono">01 / Proyectos</p>
+        <h2 id="proyectos-title" data-split>Trabajo en la línea, no en el papel.</h2>
       </div>
-      <div class="photo-corner tl"></div>
-      <div class="photo-corner tr"></div>
-      <div class="photo-corner bl"></div>
-      <div class="photo-corner br"></div>
+      <p class="section-head__aside">Proyectos reales con PLC, robots y visión artificial. Cada uno con su código, su máquina y su estado.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar proyectos por área" data-filters></div>
+    <div class="bento" data-projects aria-live="polite">
+      <noscript><p class="empty">Activa JavaScript para ver los proyectos, o visita <a href="proyectos.html">la página de proyectos</a>.</p></noscript>
     </div>
   </div>
 </section>
 
-<section id="sobre">
-  <div class="section-tag">Trayectoria</div>
-  <h2>La escalera<br>que me trajo aquí</h2>
-
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-step">Paso 01</div>
-      <div class="timeline-title">El técnico</div>
-      <div class="timeline-desc">Mantenimiento industrial, planos eléctricos, sensores, neumática e hidráulica. Aprendí a entender las máquinas por dentro.</div>
+<section id="bitacora" class="section section--tight-top" aria-labelledby="bitacora-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-head__label mono">02 / Bitácora</p>
+        <h2 id="bitacora-title" data-split>Lo último en el taller</h2>
+      </div>
+      <p class="section-head__aside">Avances, fotos y vídeos de cada proyecto, publicados a medida que avanzan.</p>
     </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-step">Paso 02</div>
-      <div class="timeline-title">El automatizador</div>
-      <div class="timeline-desc">PLCs con TIA Portal, SCADA, WinCC, LabVIEW, robots UR. Empecé a programar las máquinas que antes solo mantenía.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-step">Paso 03</div>
-      <div class="timeline-title">El desarrollador</div>
-      <div class="timeline-desc">Python, Node-RED, HTML/CSS, SQL. El software como puente entre la industria y el mundo digital.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-step">Paso 04</div>
-      <div class="timeline-title">El integrador</div>
-      <div class="timeline-desc">Visión artificial, reconocimiento de personas, IA aplicada a la industria. Donde estoy llegando ahora.</div>
-    </div>
+    <div class="posts" data-posts></div>
+    <a class="btn posts__more" href="proyectos.html">Ver toda la bitácora</a>
   </div>
-
-  <p class="sobre-text">
-    Soy técnico en <strong>Automatización y Robótica Industrial</strong> con una obsesión sana: nunca doy nada por perfecto. Siempre veo cómo mejorar lo que ya funciona. Mi camino empezó en ingeniería de software, pero pronto necesité ver el impacto de lo que construía. Un autómata que mueve una línea de producción, un PLC que toma decisiones en tiempo real — eso es tangible. Hoy busco un rol híbrido donde pueda estar tanto en el arranque de una máquina como detrás de un editor de código.
-  </p>
 </section>
 
-<section id="habilidades">
-  <div class="section-tag">Stack técnico</div>
-  <h2>Habilidades</h2>
-
-  <div class="skills-grid">
-    <div class="skill-column automation">
-      <div class="skill-col-title">
-        <div class="skill-col-icon icon-auto">⚙️</div>
-        Automatización Industrial
-      </div>
-      <div class="skill-list">
-        <div class="skill-item">
-          <span class="skill-name">TIA Portal / PLC</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">SCADA / WinCC</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">LabVIEW</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">Robótica UR</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">Planos eléctricos</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">Mecánica</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
-        </div>
+<section id="habilidades" class="section section--tight-top" aria-labelledby="habilidades-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-head__label mono">03 / Habilidades</p>
+        <h2 id="habilidades-title" data-split>Lo que domino y lo que estoy aprendiendo</h2>
       </div>
     </div>
-
-
-
-    <div class="skill-column software">
-      <div class="skill-col-title">
-        <div class="skill-col-icon icon-sw">💻</div>
-        Desarrollo de Software
+    <div class="skills">
+      <div class="panel" data-reveal>
+        <div class="skills__head"><h3>Automatización industrial</h3><span class="mono muted">SYS-A</span></div>
+        <div class="skill"><span>TIA Portal / PLC</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="skill__label mono">Avanzado</span></span></div>
+        <div class="skill"><span>SCADA / WinCC</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="skill__label mono">Avanzado</span></span></div>
+        <div class="skill"><span>Planos eléctricos</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="skill__label mono">Avanzado</span></span></div>
+        <div class="skill"><span>Robótica UR</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="skill__label mono">Intermedio</span></span></div>
+        <div class="skill"><span>Mecánica</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="skill__label mono">Intermedio</span></span></div>
+        <div class="skill"><span>LabVIEW</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="skill__label mono">Intermedio</span></span></div>
       </div>
-      <div class="skill-list">
-        <div class="skill-item">
-          <span class="skill-name">Python</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">Node-RED</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:55%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">HTML5 / CSS3</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">SQL</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">Salesforce CRM</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div>
-        </div>
-        <div class="skill-item">
-          <span class="skill-name">Visión artificial (CV2)</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:45%"></div></div>
-        </div>
+      <div class="panel" data-reveal>
+        <div class="skills__head"><h3>Desarrollo de software</h3><span class="mono muted">SYS-B</span></div>
+        <div class="skill"><span>Python</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="skill__label mono">Intermedio</span></span></div>
+        <div class="skill"><span>HTML5 / CSS3</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="skill__label mono">Intermedio</span></span></div>
+        <div class="skill"><span>SQL</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="skill__label mono">Intermedio</span></span></div>
+        <div class="skill"><span>Salesforce CRM</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="skill__label mono">Intermedio</span></span></div>
+        <div class="skill skill--learning"><span>Node-RED</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="skill__label mono">En formación</span></span></div>
+        <div class="skill skill--learning"><span>Visión artificial</span><span class="skill__level"><span class="segs" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="skill__label mono">En formación</span></span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="proyectos-dest">
-  <div class="section-tag">Trabajo seleccionado</div>
-  <h2>Proyectos<br>destacados</h2>
-
-  <div class="cards-grid">
-    <a href="proyectos.html" class="project-card">
-      <div class="card-thumb">
-        <img src="Recursos/Ur_Tia_portal.png" alt="Comunicación Robot UR">
+<section id="certificaciones" class="section section--tight-top" aria-labelledby="certs-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-head__label mono">04 / Certificaciones</p>
+        <h2 id="certs-title" data-split>Formación acreditada</h2>
       </div>
-      <div class="card-body">
-        <div class="card-title">Comunicación Robot UR</div>
-        <div class="card-desc">Integración y comunicación con robot Universal Robots. Programación de movimientos y protocolos de intercambio de datos.</div>
-        <div class="card-tags">
-          <span class="tag">UR Script</span>
-          <span class="tag">TIA Portal</span>
-          <span class="tag">Automatización</span>
-        </div>
-      </div>
-      <span class="card-arrow">↗</span>
-    </a>
-
-    <a href="proyectos.html" class="project-card">
-      <div class="card-thumb">
-        <img src="Recursos/Guia_gemma_Portada.jpg" alt="GUIA GEMMA">
-      </div>
-      <div class="card-body">
-        <div class="card-title">GUIA GEMMA</div>
-        <div class="card-desc">Implementación de la metodología GEMMA para control de autómatas. Gestión de modos de marcha y parada de sistemas industriales.</div>
-        <div class="card-tags">
-          <span class="tag">TIA Portal</span>
-          <span class="tag">GEMMA</span>
-          <span class="tag">PLC</span>
-        </div>
-      </div>
-      <span class="card-arrow">↗</span>
-    </a>
-
-
-    <a href="proyectos.html" class="project-card">
-      <div class="card-thumb">
-        <img src="Recursos/Deteccion_personas_objetos.png" alt="Detector de Personas">
-      </div>
-      <div class="card-body">
-        <div class="card-title">Detector de Personas</div>
-        <div class="card-desc">Sistema de visión artificial con Python y OpenCV para detección y reconocimiento de personas en tiempo real con cámara.</div>
-        <div class="card-tags">
-          <span class="tag">Python</span>
-          <span class="tag">OpenCV</span>
-          <span class="tag">IA</span>
-        </div>
-      </div>
-      <span class="card-arrow">↗</span>
-    </a>
-  </div>
-
-  <a href="proyectos.html" class="view-all">Ver todos los proyectos →</a>
-</section>
-
-<section id="contacto">
-  <div class="section-tag">Hablemos</div>
-  <h2>¿Tienes un proyecto<br>o una oferta?</h2>
-  <p style="color:var(--muted);font-size:0.85rem;max-width:420px;margin:0 auto;">
-    Estoy disponible para posiciones en automatización industrial, desarrollo de software o perfiles híbridos. Escríbeme.
-  </p>
-
-  <div class="contact-links">
-    <a href="mailto:kevinkevin200220@gmail.com" class="contact-link">
-      <span class="contact-icon">✉</span>
-      <span>kevinkevin200220@gmail.com</span>
-    </a>
-    <a href="https://linkedin.com/in/kevin-eduardo-gómez-patiño-ba4a7a247" target="_blank" class="contact-link">
-      <span class="contact-icon">in</span>
-      <span>LinkedIn</span>
-    </a>
-    <a href="https://github.com" target="_blank" class="contact-link">
-      <span class="contact-icon">⌥</span>
-      <span>GitHub</span>
-    </a>
+    </div>
+    <ul class="certs" data-certs></ul>
   </div>
 </section>
 
-<footer>
-  <span>© 2026 Eduardo Gómez — Tarragona, España</span>
-  <span>Automatización & Robótica · Industria 4.0</span>
+<section id="trayectoria" class="section section--tight-top" aria-labelledby="path-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-head__label mono">05 / Trayectoria</p>
+        <h2 id="path-title" data-split>La escalera que me trajo aquí</h2>
+      </div>
+    </div>
+    <ol class="path" data-path>
+      <li data-reveal><p class="path__step mono">Paso 01</p><h3>El técnico</h3><p>Mantenimiento industrial, planos eléctricos, sensores, neumática e hidráulica. Aprendí a entender las máquinas por dentro.</p></li>
+      <li data-reveal><p class="path__step mono">Paso 02</p><h3>El automatizador</h3><p>PLCs con TIA Portal, SCADA, WinCC, LabVIEW y robots UR. Empecé a programar las máquinas que antes solo mantenía.</p></li>
+      <li data-reveal><p class="path__step mono">Paso 03</p><h3>El desarrollador</h3><p>Python, Node-RED, HTML/CSS y SQL. El software como puente entre la industria y el mundo digital.</p></li>
+      <li class="is-now" data-reveal><p class="path__step mono">Paso 04</p><h3>El integrador</h3><p>Visión artificial, reconocimiento de personas e IA aplicada a la industria. Donde estoy llegando ahora.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contacto" class="section section--tight-top contact" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div>
+      <p class="mono" style="color: var(--amber)">06 / Contacto</p>
+      <h2 id="contact-title" data-split>¿Tienes un proyecto o una oferta?</h2>
+      <p class="contact__lead">Disponible para automatización industrial, desarrollo de software o perfiles híbridos. Tarragona, España.</p>
+    </div>
+    <div class="panel terminal" data-reveal>
+      <p class="panel__bar mono muted">eg@contacto:~</p>
+      <ul>
+        <li><span>$ email</span><a href="mailto:kevinkevin200220@gmail.com">kevinkevin200220@gmail.com</a></li>
+        <li><span>$ linkedin</span><a href="https://linkedin.com/in/kevin-eduardo-gómez-patiño-ba4a7a247" target="_blank" rel="noopener">/in/kevin-eduardo-gómez-patiño</a></li>
+        <li><span>$ github</span><a href="https://github.com/KevinPeep0" target="_blank" rel="noopener">github.com/KevinPeep0</a></li>
+        <li><span>$ cv</span><a href="Recursos/CV_Eduardo_Gomez.pdf" download>CV_Eduardo_Gomez.pdf</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="container site-foot__inner mono">
+    <span>© 2026 Eduardo Gómez · Tarragona</span>
+    <span>Automatización · Robótica · Industria 4.0</span>
+  </div>
 </footer>
 
+<script src="js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/render.js"></script>
+<script src="js/home.js"></script>
+<script src="js/motion.js" defer></script>
 </body>
 </html>
