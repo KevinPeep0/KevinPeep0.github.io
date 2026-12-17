@@ -64,4 +64,6 @@ test('names the practica.json that cannot be read', (t) => {
   mkdirSync(join(root, 'practicas', 'rota'), { recursive: true });
   writeFileSync(join(root, 'practicas', 'rota', 'practica.json'), '{');
   assert.throws(() => writeIndex(root), /practicas\/rota\/practica\.json/);
+  writeFileSync(join(root, 'practicas', 'rota', 'practica.json'), '{}');
+  assert.throws(() => writeIndex(root), /practicas\/rota\/practica\.json/);
 });

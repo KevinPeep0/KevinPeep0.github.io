@@ -1,7 +1,8 @@
 // Converts images to WebP (or JPEG) with the installed Chrome, running hidden.
 // Redrawing the pixels on a canvas also drops all metadata (EXIF, GPS, author).
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -118,14 +119,18 @@ async function convertOne(client, sessionId, { name, type, data, output = 'image
   return { data: Buffer.from(base64, 'base64'), width, height };
 }
 
-async function stopChrome(chrome, profile) {
+async function stopChrome(chrome, client, profile) {
   if (chrome.exitCode === null && chrome.pid) {
     const closed = new Promise((resolve) => { chrome.once('exit', resolve); });
-    chrome.kill();
+    // A normal close lets Chrome release its files; killing it is the fallback.
+    const asked = client ? client.send('Browser.close') : Promise.reject(new Error('Sin conexión.'));
+    await withTimeout(asked.then(() => closed), 'Chrome no se cierra.').catch(() => chrome.kill());
     await closed;
   }
+  client?.close();
   try {
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    // Windows keeps the files locked for a moment; unlike rmSync, rm waits and retries.
+    await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   } catch (error) {
     console.warn(`No se ha podido borrar la carpeta temporal ${profile}: ${error.code}`);
   }
@@ -154,7 +159,6 @@ export async function convertImages(images) {
     for (const image of images) converted.push(await convertOne(client, sessionId, image));
     return converted;
   } finally {
-    client?.close();
-    await stopChrome(chrome, profile);
+    await stopChrome(chrome, client, profile);
   }
 }

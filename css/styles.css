@@ -197,6 +197,8 @@ button { font: inherit; }
 .card__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font: 400 0.75rem/1.3 var(--font-mono); }
 
 .bento > .card { grid-column: span 6; }
+/* Without a partner in the last row, the card takes the full width. */
+.bento > .card:nth-child(n + 4):nth-child(even):last-child { grid-column: 1 / -1; }
 .bento > .card--lead { grid-column: span 7; grid-row: span 2; }
 .bento > .card--lead .card__media { flex: 1 1 auto; aspect-ratio: auto; min-height: 320px; }
 .bento > .card--lead .card__body { flex: 0 0 auto; }
@@ -375,6 +377,7 @@ a.practice-media:hover { border-color: var(--amber); }
 .practice-play:hover::before { background-color: var(--panel-2); }
 
 .practice-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 32px; border-top: 1px solid var(--line); }
+.practice-end .link-arrow { line-height: 1.6; overflow-wrap: anywhere; }
 
 @media (max-width: 64rem) {
   .practice-head__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }

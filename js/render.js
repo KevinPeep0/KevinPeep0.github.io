@@ -23,10 +23,11 @@
     return node;
   }
 
-  /** Relative paths and https URLs only. */
+  /** Relative paths and https URLs only. Browsers drop tabs and line breaks inside
+   *  URLs, so control characters could turn a path into another site. */
   function safeUrl(url) {
     if (typeof url !== 'string' || !url) return null;
-    if (/^(?:Recursos\/|practicas\/|\.\/|\/(?![\/\\]))[^:]*$/.test(url)) return url;
+    if (/^(?:Recursos\/|practicas\/|\.\/|\/(?![\/\\]))[^:\x00-\x1f]*$/.test(url)) return url;
     try {
       const u = new URL(url);
       return u.protocol === 'https:' ? u.href : null;

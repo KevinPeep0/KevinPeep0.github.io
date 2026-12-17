@@ -64,7 +64,7 @@ test('safeUrl admits practice pages and rejects other origins', () => {
   runInNewContext(readFileSync(join(ROOT, 'js', 'render.js'), 'utf8'), { window, URL, Intl });
   const { safeUrl } = window.Render;
   for (const url of ['practicas/x/index.html', 'Recursos/a.webp', './a', '/a', 'https://example.com/']) assert.equal(safeUrl(url), url);
-  for (const url of ['javascript:alert(1)', 'practicas/javascript:alert(1)', '//malo.example', '/\\malo.example', 'http://example.com/', 'otra/x', '', null]) {
+  for (const url of ['javascript:alert(1)', 'practicas/javascript:alert(1)', '//malo.example', '/\\malo.example', '/\t/malo.example', '/\n/malo.example', 'http://example.com/', 'otra/x', '', null]) {
     assert.equal(safeUrl(url), null, String(url));
   }
 });
