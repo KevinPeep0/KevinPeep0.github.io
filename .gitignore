@@ -2,8 +2,16 @@
 .claude/settings*.json
 .mcp.json
 
-# Herramientas locales
-.claude/
-CLAUDE.md
+# Material en bruto de las prácticas: el repo es público
+/evidencias/
+
+# Herramientas locales. De .claude/ solo se versiona el flujo de prácticas.
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/publicar-practica/
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/revisor-fichas.md
 .hallmark/
 .unlighthouse/

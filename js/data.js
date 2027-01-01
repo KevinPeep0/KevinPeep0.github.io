@@ -46,6 +46,17 @@ window.SiteData = Object.freeze({
       tags: ['GEMMA', 'PLC S7', 'Ladder / SCL'],
     },
     {
+      slug: 'formacion-plc-s7-1200',
+      code: 'PRJ-06',
+      title: 'Formación PLC S7-1200',
+      summary: 'Prácticas personales de PLC Siemens S7-1200, de menos a más: de un marcha-paro con enclavamientos a contadores, temporizadores y máquinas de estados. Simulado con PLCSIM y Factory I/O, y documentado como en planta: problema, causa, solución y comprobación.',
+      areas: ['automatizacion', 'programacion'],
+      status: 'wip',
+      year: 2026,
+      image: null,
+      tags: ['TIA Portal V16', 'S7-1200', 'Factory I/O'],
+    },
+    {
       slug: 'variador',
       code: 'PRJ-02',
       title: 'Convertidor estándar: variador',
@@ -70,6 +81,7 @@ window.SiteData = Object.freeze({
   ]),
 
   /** Logbook posts, newest first. date: ISO string or null when unknown.
+   *  The PLC practices are added by js/practicas.js, which is generated.
    *  media: list of { type: 'image'|'video'|'embed', src, w?, h?, alt?, poster? } */
   posts: Object.freeze([
     {
