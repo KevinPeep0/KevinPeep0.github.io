@@ -60,8 +60,8 @@ for (const [name, from, to, pattern] of FICHA_CASES) {
 }
 
 const FILE_CASES = [
-  ['clip of 20 s', { [CLIP]: makeMp4({ seconds: 20 }) }, /5.*15/],
-  ['clip of 4 s', { [CLIP]: makeMp4({ seconds: 4 }) }, /5.*15/],
+  ['clip of 61 s', { [CLIP]: makeMp4({ seconds: 61 }) }, /5.*60/],
+  ['clip of 4 s', { [CLIP]: makeMp4({ seconds: 4 }) }, /5.*60/],
   ['clip with audio', { [CLIP]: makeMp4({ tracks: ['vide', 'soun'] }) }, /audio/],
   ['clip with a data track', { [CLIP]: makeMp4({ tracks: ['vide', 'meta'] }) }, /pista/],
   ['clip without video', { [CLIP]: makeMp4({ tracks: [] }) }, /pista/],
@@ -94,6 +94,14 @@ test('reports data found in one line only once', (t) => {
   assert.equal(validatePractice(makeSite(t, { ficha })).errors.length, 1);
 });
 
+for (const seconds of [5, 33, 60]) {
+  test(`accepts a clip of ${seconds} s`, (t) => {
+    const { errors, practice } = validatePractice(makeSite(t, { files: { [CLIP]: makeMp4({ seconds }) } }));
+    assert.deepEqual(errors, []);
+    assert.equal(practice.clips[0].info.duration, seconds);
+  });
+}
+
 test('blocks a clip of 51 MB', (t) => {
   const site = makeSite(t);
   truncateSync(join(site.dir, CLIP), 51 * 1024 * 1024);
@@ -123,7 +131,7 @@ test('blocks folders inside capturas', (t) => {
 
 test('reports every problem at once', (t) => {
   const ficha = swap(swap(FICHA, 'estado: done', 'estado: x'), 'idioma: es', 'idioma: fr');
-  const { errors } = validatePractice(makeSite(t, { ficha, files: { [CLIP]: makeMp4({ seconds: 20 }) } }));
+  const { errors } = validatePractice(makeSite(t, { ficha, files: { [CLIP]: makeMp4({ seconds: 61 }) } }));
   assert.equal(errors.length, 3);
 });
 

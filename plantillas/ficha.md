@@ -44,7 +44,7 @@ El texto alternativo es obligatorio. Borra las filas que no uses.
 | 03_problema.png | El problema antes de resolverlo (si lo hubo) | |
 | 04_driver.png | Asignación de E/S en Factory I/O (F4) | |
 
-## Clips (en clips/, 5-15 s, sin sonido, MP4, < 50 MB; mejor < 10 MB)
+## Clips (en clips/, 5-60 s, mejor 5-15 s; sin sonido, MP4, < 50 MB, mejor < 10 MB)
 | Archivo | Qué debe verse | Duración |
 |---|---|---|
 | 01_funcionamiento.mp4 | Pulsar START y ver la secuencia completa | 10 s |

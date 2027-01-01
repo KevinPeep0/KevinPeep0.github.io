@@ -58,7 +58,7 @@ Cada práctica se prepara en local, en `evidencias/<slug>/`:
 
 - `ficha.md`, copiada de `plantillas/ficha.md`
 - `capturas/`: PNG o JPG, todas con texto alternativo en la ficha
-- `clips/`: MP4 sin sonido, de 5 a 15 s y menos de 50 MB (mejor menos de 10)
+- `clips/`: MP4 sin sonido, de 5 a 60 s (mejor de 5 a 15) y menos de 50 MB (mejor menos de 10)
 
 Herramientas, en este orden:
 
