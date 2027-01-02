@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "slug": "practica-02-cinta-contador",
+  "title": "Conteo de cajas en una cinta con Set/Reset y detección de flancos",
+  "date": "2026-12-15",
+  "project": "formacion-plc-s7-1200",
+  "areas": [
+    "automatizacion"
+  ],
+  "tags": [
+    "TIA Portal V16",
+    "S7-1200",
+    "Factory I/O",
+    "KOP"
+  ],
+  "status": "done",
+  "lang": "es",
+  "summary": "En esta práctica monté una cinta con dos sentidos de giro que cuenta las cajas que pasan por un sensor. La programé en KOP para un S7-1200 (CPU 1214C) y la simulé con PLCSIM y Factory I/O. Me sirvió para trabajar dos cosas: que el paro mande siempre sobre la marcha y que cada caja se cuente una sola vez.",
+  "sections": {
+    "challenge": [
+      {
+        "type": "p",
+        "text": "El operario elige el sentido con un selector y arranca la cinta con START. Cuando gira a la derecha entran cajas, y cada una tiene que sumar 1 al pasar por el sensor, aunque se quede un rato parada delante."
+      },
+      {
+        "type": "p",
+        "text": "Hay un pulsador para poner el contador a cero. Los dos sentidos no pueden estar activos a la vez y, si se pulsan marcha y paro juntos, gana el paro."
+      }
+    ],
+    "solution": [
+      {
+        "type": "p",
+        "text": "Decisiones clave:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "La marcha va con Set y el paro con Reset, así no necesito autorretención: la orden se queda guardada hasta que algo la borra.",
+          "Cada Set lleva en serie un contacto cerrado del sentido contrario. Además, al mover el selector se resetea el sentido que deja de estar elegido.",
+          "El Reset de paro está en el último segmento. Si en un mismo ciclo coinciden Set y Reset, se queda el último que se ejecuta, y quiero que sea el paro.",
+          "El sensor suma por flanco positivo. Sin el flanco, el contador subiría en cada ciclo mientras la caja estuviera delante.",
+          "El contador está hecho a mano, con un ADD que suma 1 a %MW100 y un MOVE que escribe un 0. Los bloques CTU y CTD los dejo para otra práctica.",
+          "El emisor de cajas depende de MOTOR_D, así que solo entran cajas cuando la cinta gira a la derecha."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Entradas, salidas y memoria:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "START (%I0.0): pulsador de marcha.",
+          "STOP (%I0.1): pulsador de paro (NC, vale 1 en reposo).",
+          "SELECTOR (%I0.2): sentido de giro (1 derecha, 0 izquierda).",
+          "FCA1 (%I0.3): sensor difuso de detección de cajas.",
+          "reset CTU cajas (%I0.4): pulsador de puesta a cero del contador.",
+          "MOTOR_D (%Q0.0): cinta a la derecha.",
+          "MOTOR_I (%Q0.1): cinta a la izquierda.",
+          "H1 (%Q0.2): piloto verde de marcha, en cualquiera de los dos sentidos.",
+          "H2_STOP (%Q0.3): luz del pulsador de paro.",
+          "EMISOR_OBJETO (%Q0.4): emisor de cajas.",
+          "reset_light (%Q0.5): luz del pulsador de puesta a cero.",
+          "Flanco_FCA1 (%M0.0): guarda el estado anterior de FCA1.",
+          "cantidad_ cajas (%MW100): número de cajas contadas (Int)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Segmentos del OB1:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Comunicación con Factory I/O (FC9000).",
+          "Set de MOTOR_D con START y el selector a la derecha.",
+          "Set de MOTOR_I con START y el selector a la izquierda.",
+          "Reset del sentido que no marca el selector.",
+          "Emisor de cajas cuando gira a la derecha.",
+          "Piloto H1 con cualquiera de los dos sentidos.",
+          "Conteo de cajas: flanco de FCA1 y ADD.",
+          "Puesta a cero con MOVE y luz del pulsador.",
+          "Luz H2_STOP mientras se pulsa el paro.",
+          "Reset de los dos sentidos con el paro."
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "symptom": "Quién gana entre Set y Reset.",
+        "cause": "El PLC ejecuta los segmentos en orden, y si Set y Reset coinciden en el mismo ciclo manda el último que escribe la salida.",
+        "fix": "Lo resolví dejando el Reset de paro en el segmento final.",
+        "check": "STOP quita los dos sentidos, también si START está pulsado."
+      },
+      {
+        "symptom": "Qué contacto usar para el STOP.",
+        "cause": "El STOP de Factory I/O es normalmente cerrado, así que vale 1 cuando nadie lo toca. Con un contacto abierto, el Reset estaría actuando todo el tiempo.",
+        "fix": "Aquí va un contacto cerrado, justo al revés que en la autorretención de la práctica 1.",
+        "check": "Lo comprobé en Factory I/O. Con el STOP sin tocar, pulso START y la cinta sigue en marcha al soltarlo. Si el contacto fuera el contrario, el Reset estaría siempre activo y no arrancaría. Al pulsar STOP, la cinta se para y el piloto de marcha se apaga."
+      }
+    ],
+    "result": [
+      {
+        "type": "p",
+        "text": "La práctica está terminada en simulación, con PLCSIM y Factory I/O. El programa final hace esto:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Con el selector a la derecha, START arranca la cinta y empiezan a entrar cajas.",
+          "Con el selector a la izquierda, la cinta gira al revés y no entran cajas.",
+          "Al mover el selector se desactiva el sentido que estaba en marcha.",
+          "Cada caja suma 1 en %MW100, aunque se quede delante del sensor.",
+          "El pulsador de reset pone el contador a cero y enciende su luz.",
+          "H1 se enciende con la cinta en marcha y H2_STOP mientras se pulsa el paro.",
+          "STOP quita los dos sentidos, también si START está pulsado."
+        ]
+      }
+    ],
+    "learning": [
+      {
+        "type": "ul",
+        "items": [
+          "Con Set y Reset, el orden de los segmentos importa tanto como los contactos: gana el último.",
+          "El mismo STOP lleva contacto abierto en una autorretención y contacto cerrado en un Reset.",
+          "Para contar cajas no me vale saber que el sensor está a 1, necesito saber cuándo cambia.",
+          "Cada flanco necesita su propia marca."
+        ]
+      }
+    ],
+    "industry": [
+      {
+        "type": "p",
+        "text": "Contar piezas con un sensor es de lo más habitual en envasado y paletizado. En planta se suelen usar los contadores CTU y CTD, y hay que decidir si la cuenta se conserva cuando se va la tensión."
+      },
+      {
+        "type": "p",
+        "text": "También es normal que el paro tenga prioridad sobre la marcha y que no se repita la misma marca de flanco en dos sitios, porque una detección estropearía la otra. Este STOP solo es un paro de servicio. Una parada de emergencia necesita su propio circuito de seguridad."
+      }
+    ]
+  },
+  "cover": {
+    "src": "Recursos/practicas/practica-02-cinta-contador/01_escena.webp",
+    "w": 1917,
+    "h": 907,
+    "alt": "Cinta transportadora con emisor de cajas, sensor difuso y cuadro de mando",
+    "caption": "Escena completa de Factory I/O"
+  },
+  "captures": [
+    {
+      "src": "Recursos/practicas/practica-02-cinta-contador/02_programa.webp",
+      "w": 1189,
+      "h": 448,
+      "alt": "Programa en KOP con flanco positivo del sensor y suma en el contador de cajas",
+      "caption": "Segmento del flanco y el ADD en TIA"
+    },
+    {
+      "src": "Recursos/practicas/practica-02-cinta-contador/03_paro.webp",
+      "w": 1189,
+      "h": 481,
+      "alt": "Segmento final en KOP con el Reset de los dos sentidos de giro mediante el pulsador de paro",
+      "caption": "Segmento 10 con el Reset de paro"
+    },
+    {
+      "src": "Recursos/practicas/practica-02-cinta-contador/04_driver.webp",
+      "w": 1917,
+      "h": 975,
+      "alt": "Driver S7-PLCSIM con sensores y actuadores asignados",
+      "caption": "Asignación de E/S en Factory I/O (F4)"
+    },
+    {
+      "src": "Recursos/practicas/practica-02-cinta-contador/05_variables.webp",
+      "w": 1920,
+      "h": 890,
+      "alt": "Tabla de variables del PLC con nombre, tipo de datos y dirección",
+      "caption": "Tabla de variables del PLC en TIA"
+    }
+  ],
+  "clips": [
+    {
+      "src": "Recursos/practicas/practica-02-cinta-contador/01_funcionamiento.mp4",
+      "w": 1920,
+      "h": 992,
+      "caption": "Pulsar START, entran cajas y pasan por el sensor; STOP detiene la cinta",
+      "duration": 33.2
+    }
+  ],
+  "share": {
+    "src": "Recursos/practicas/practica-02-cinta-contador/compartir.jpg",
+    "w": 1200,
+    "h": 627
+  },
+  "links": {
+    "code": null,
+    "docs": [
+      "https://community.factoryio.com/t/s7-plcsim-template-projects/31"
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conteo de cajas en una cinta con Set/Reset y detección de flancos · Eduardo Gómez</title>
+<meta name="description" content="En esta práctica monté una cinta con dos sentidos de giro que cuenta las cajas que pasan por un sensor. La programé en KOP para un S7-1200 (CPU 1214C) y la…">
+<link rel="canonical" href="https://kevinpeep0.github.io/practicas/practica-02-cinta-contador/">
+<meta property="og:title" content="Conteo de cajas en una cinta con Set/Reset y detección de flancos">
+<meta property="og:description" content="En esta práctica monté una cinta con dos sentidos de giro que cuenta las cajas que pasan por un sensor. La programé en KOP para un S7-1200 (CPU 1214C) y la…">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://kevinpeep0.github.io/practicas/practica-02-cinta-contador/">
+<meta property="og:image" content="https://kevinpeep0.github.io/Recursos/practicas/practica-02-cinta-contador/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Cinta transportadora con emisor de cajas, sensor difuso y cuadro de mando">
+<meta property="article:published_time" content="2026-12-15">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230a0d10%22/><text x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22%23ffb020%22 font-family=%22monospace%22 font-weight=%22700%22>EG</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="site-head" data-head>
+  <div class="container site-head__inner">
+    <a href="../../index.html" class="brand" aria-label="Eduardo Gómez, inicio"><span class="brand__mark">EG</span>Eduardo Gómez</a>
+    <nav aria-label="Principal">
+      <ul class="nav-links" id="mobile-menu">
+        <li><a href="../../proyectos.html">Proyectos</a></li>
+        <li><a href="../../index.html#bitacora">Bitácora</a></li>
+        <li><a href="../../index.html#habilidades">Habilidades</a></li>
+        <li><a href="../../index.html#trayectoria">Trayectoria</a></li>
+        <li><a href="../../index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="site-head__right">
+      <span class="status mono">Disponible</span>
+      <a class="btn btn--sm" href="../../Recursos/CV_Eduardo_Gomez.pdf" download>Descargar CV</a>
+    </div>
+    <button class="nav-toggle mono" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">Menú</button>
+  </div>
+  <div class="mobile-menu-backdrop" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <header class="practice-head container">
+    <p class="practice-crumbs mono"><span class="practice-crumbs__root"><a href="../../proyectos.html">Proyectos</a> / </span><a href="../../proyectos.html#formacion-plc-s7-1200">Formación PLC S7-1200</a></p>
+    <div class="practice-head__grid">
+      <div>
+        <h1>Conteo de cajas en una cinta con Set/Reset y detección de flancos</h1>
+        <div class="practice-head__summary"><p>En esta práctica monté una cinta con dos sentidos de giro que cuenta las cajas que pasan por un sensor. La programé en KOP para un S7-1200 (CPU 1214C) y la simulé con PLCSIM y Factory I/O. Me sirvió para trabajar dos cosas: que el paro mande siempre sobre la marcha y que cada caja se cuente una sola vez.</p></div>
+      </div>
+      <div class="panel practice-facts">
+        <dl><div><dt class="mono">Estado</dt><dd class="card__status--done">Terminada</dd></div><div><dt class="mono">Fecha</dt><dd>15 dic 2026</dd></div><div><dt class="mono">Área</dt><dd>Automatización</dd></div><div><dt class="mono">Evidencias</dt><dd>5 capturas · 1 clip</dd></div></dl>
+        <ul class="tags"><li>TIA Portal V16</li><li>S7-1200</li><li>Factory I/O</li><li>KOP</li></ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <figure class="panel brackets practice-cover">
+      <img src="../../Recursos/practicas/practica-02-cinta-contador/01_escena.webp" width="1917" height="907" alt="Cinta transportadora con emisor de cajas, sensor difuso y cuadro de mando" fetchpriority="high">
+      <figcaption>Escena completa de Factory I/O</figcaption>
+    </figure>
+  </div>
+
+  <div class="container practice-body">
+    <nav class="practice-index" aria-label="En esta página">
+      <p class="mono muted">En esta página</p>
+      <ul><li><a href="#reto">Reto</a></li><li><a href="#solucion">Cómo lo resolví</a></li><li><a href="#problemas">Problemas</a></li><li><a href="#resultado">Resultado</a></li><li><a href="#capturas">Capturas</a></li><li><a href="#clips">Clips</a></li><li><a href="#aprendizaje">Qué aprendí</a></li><li><a href="#industria">En la industria</a></li></ul>
+    </nav>
+    <details class="panel practice-index-mobile">
+      <summary class="mono">En esta página</summary>
+      <ul><li><a href="#reto">Reto</a></li><li><a href="#solucion">Cómo lo resolví</a></li><li><a href="#problemas">Problemas</a></li><li><a href="#resultado">Resultado</a></li><li><a href="#capturas">Capturas</a></li><li><a href="#clips">Clips</a></li><li><a href="#aprendizaje">Qué aprendí</a></li><li><a href="#industria">En la industria</a></li></ul>
+    </details>
+    <article class="practice-article">
+<section class="practice-section" id="reto" aria-labelledby="reto-titulo">
+<h2 id="reto-titulo">Reto</h2>
+<div class="practice-text practice-text--lead">
+<p>El operario elige el sentido con un selector y arranca la cinta con START. Cuando gira a la derecha entran cajas, y cada una tiene que sumar 1 al pasar por el sensor, aunque se quede un rato parada delante.</p>
+<p>Hay un pulsador para poner el contador a cero. Los dos sentidos no pueden estar activos a la vez y, si se pulsan marcha y paro juntos, gana el paro.</p>
+</div>
+</section>
+<section class="practice-section" id="solucion" aria-labelledby="solucion-titulo">
+<h2 id="solucion-titulo">Cómo lo resolví</h2>
+<div class="practice-text">
+<p>Decisiones clave:</p>
+<ul><li>La marcha va con Set y el paro con Reset, así no necesito autorretención: la orden se queda guardada hasta que algo la borra.</li><li>Cada Set lleva en serie un contacto cerrado del sentido contrario. Además, al mover el selector se resetea el sentido que deja de estar elegido.</li><li><strong>El Reset de paro está en el último segmento.</strong> Si en un mismo ciclo coinciden Set y Reset, se queda el último que se ejecuta, y quiero que sea el paro.</li><li><strong>El sensor suma por flanco positivo.</strong> Sin el flanco, el contador subiría en cada ciclo mientras la caja estuviera delante.</li><li>El contador está hecho a mano, con un ADD que suma 1 a %MW100 y un MOVE que escribe un 0. Los bloques CTU y CTD los dejo para otra práctica.</li><li>El emisor de cajas depende de MOTOR_D, así que solo entran cajas cuando la cinta gira a la derecha.</li></ul>
+<p>Entradas, salidas y memoria:</p>
+<ul><li>START (%I0.0): pulsador de marcha.</li><li>STOP (%I0.1): pulsador de paro (NC, vale 1 en reposo).</li><li>SELECTOR (%I0.2): sentido de giro (1 derecha, 0 izquierda).</li><li>FCA1 (%I0.3): sensor difuso de detección de cajas.</li><li>reset CTU cajas (%I0.4): pulsador de puesta a cero del contador.</li><li>MOTOR_D (%Q0.0): cinta a la derecha.</li><li>MOTOR_I (%Q0.1): cinta a la izquierda.</li><li>H1 (%Q0.2): piloto verde de marcha, en cualquiera de los dos sentidos.</li><li>H2_STOP (%Q0.3): luz del pulsador de paro.</li><li>EMISOR_OBJETO (%Q0.4): emisor de cajas.</li><li>reset_light (%Q0.5): luz del pulsador de puesta a cero.</li><li>Flanco_FCA1 (%M0.0): guarda el estado anterior de FCA1.</li><li>cantidad_ cajas (%MW100): número de cajas contadas (Int).</li></ul>
+<p>Segmentos del OB1:</p>
+<ol><li>Comunicación con Factory I/O (FC9000).</li><li>Set de MOTOR_D con START y el selector a la derecha.</li><li>Set de MOTOR_I con START y el selector a la izquierda.</li><li>Reset del sentido que no marca el selector.</li><li>Emisor de cajas cuando gira a la derecha.</li><li>Piloto H1 con cualquiera de los dos sentidos.</li><li>Conteo de cajas: flanco de FCA1 y ADD.</li><li>Puesta a cero con MOVE y luz del pulsador.</li><li>Luz H2_STOP mientras se pulsa el paro.</li><li>Reset de los dos sentidos con el paro.</li></ol>
+</div>
+</section>
+<section class="practice-section" id="problemas" aria-labelledby="problemas-titulo">
+<h2 id="problemas-titulo">Problemas y cómo los resolví</h2>
+<dl class="panel problem">
+<div class="problem__symptom"><dt class="mono">Síntoma</dt><dd>Quién gana entre Set y Reset.</dd></div>
+<div class="problem__cause"><dt class="mono">Causa</dt><dd>El PLC ejecuta los segmentos en orden, y si Set y Reset coinciden en el mismo ciclo manda el último que escribe la salida.</dd></div>
+<div class="problem__fix"><dt class="mono">Solución</dt><dd>Lo resolví dejando el Reset de paro en el segmento final.</dd></div>
+<div class="problem__check"><dt class="mono">Comprobación</dt><dd>STOP quita los dos sentidos, también si START está pulsado.</dd></div>
+</dl>
+<dl class="panel problem">
+<div class="problem__symptom"><dt class="mono">Síntoma</dt><dd>Qué contacto usar para el STOP.</dd></div>
+<div class="problem__cause"><dt class="mono">Causa</dt><dd>El STOP de Factory I/O es normalmente cerrado, así que vale 1 cuando nadie lo toca. Con un contacto abierto, el Reset estaría actuando todo el tiempo.</dd></div>
+<div class="problem__fix"><dt class="mono">Solución</dt><dd>Aquí va un contacto cerrado, justo al revés que en la autorretención de la práctica 1.</dd></div>
+<div class="problem__check"><dt class="mono">Comprobación</dt><dd>Lo comprobé en Factory I/O. Con el STOP sin tocar, pulso START y la cinta sigue en marcha al soltarlo. Si el contacto fuera el contrario, el Reset estaría siempre activo y no arrancaría. Al pulsar STOP, la cinta se para y el piloto de marcha se apaga.</dd></div>
+</dl>
+</section>
+<section class="practice-section" id="resultado" aria-labelledby="resultado-titulo">
+<h2 id="resultado-titulo">Resultado</h2>
+<div class="practice-text practice-text--checks">
+<p>La práctica está terminada en simulación, con PLCSIM y Factory I/O. El programa final hace esto:</p>
+<ul><li>Con el selector a la derecha, START arranca la cinta y empiezan a entrar cajas.</li><li>Con el selector a la izquierda, la cinta gira al revés y no entran cajas.</li><li>Al mover el selector se desactiva el sentido que estaba en marcha.</li><li>Cada caja suma 1 en %MW100, aunque se quede delante del sensor.</li><li>El pulsador de reset pone el contador a cero y enciende su luz.</li><li>H1 se enciende con la cinta en marcha y H2_STOP mientras se pulsa el paro.</li><li>STOP quita los dos sentidos, también si START está pulsado.</li></ul>
+</div>
+</section>
+<section class="practice-section" id="capturas" aria-labelledby="capturas-titulo">
+<h2 id="capturas-titulo">Capturas</h2>
+<div class="practice-grid practice-grid--lead">
+<figure class="practice-figure">
+<a class="practice-media" href="../../Recursos/practicas/practica-02-cinta-contador/02_programa.webp"><img src="../../Recursos/practicas/practica-02-cinta-contador/02_programa.webp" width="1189" height="448" alt="Programa en KOP con flanco positivo del sensor y suma en el contador de cajas" loading="lazy"></a>
+<figcaption>Segmento del flanco y el ADD en TIA</figcaption>
+</figure>
+<figure class="practice-figure">
+<a class="practice-media" href="../../Recursos/practicas/practica-02-cinta-contador/03_paro.webp"><img src="../../Recursos/practicas/practica-02-cinta-contador/03_paro.webp" width="1189" height="481" alt="Segmento final en KOP con el Reset de los dos sentidos de giro mediante el pulsador de paro" loading="lazy"></a>
+<figcaption>Segmento 10 con el Reset de paro</figcaption>
+</figure>
+<figure class="practice-figure">
+<a class="practice-media" href="../../Recursos/practicas/practica-02-cinta-contador/04_driver.webp"><img src="../../Recursos/practicas/practica-02-cinta-contador/04_driver.webp" width="1917" height="975" alt="Driver S7-PLCSIM con sensores y actuadores asignados" loading="lazy"></a>
+<figcaption>Asignación de E/S en Factory I/O (F4)</figcaption>
+</figure>
+<figure class="practice-figure">
+<a class="practice-media" href="../../Recursos/practicas/practica-02-cinta-contador/05_variables.webp"><img src="../../Recursos/practicas/practica-02-cinta-contador/05_variables.webp" width="1920" height="890" alt="Tabla de variables del PLC con nombre, tipo de datos y dirección" loading="lazy"></a>
+<figcaption>Tabla de variables del PLC en TIA</figcaption>
+</figure>
+</div>
+</section>
+<section class="practice-section" id="clips" aria-labelledby="clips-titulo">
+<h2 id="clips-titulo">Clips</h2>
+<div class="practice-grid">
+<figure class="practice-figure">
+<div class="practice-media"><video src="../../Recursos/practicas/practica-02-cinta-contador/01_funcionamiento.mp4" width="1920" height="992" controls muted playsinline preload="metadata" aria-label="Pulsar START, entran cajas y pasan por el sensor; STOP detiene la cinta"></video></div>
+<figcaption>Pulsar START, entran cajas y pasan por el sensor; STOP detiene la cinta<span class="practice-figure__time">33.2 s</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="practice-section" id="aprendizaje" aria-labelledby="aprendizaje-titulo">
+<h2 id="aprendizaje-titulo">Qué aprendí</h2>
+<div class="practice-text">
+<ul><li>Con Set y Reset, el orden de los segmentos importa tanto como los contactos: gana el último.</li><li>El mismo STOP lleva contacto abierto en una autorretención y contacto cerrado en un Reset.</li><li>Para contar cajas no me vale saber que el sensor está a 1, necesito saber cuándo cambia.</li><li>Cada flanco necesita su propia marca.</li></ul>
+</div>
+</section>
+<section class="practice-section" id="industria" aria-labelledby="industria-titulo">
+<h2 id="industria-titulo">Relación con la industria</h2>
+<div class="practice-text">
+<p>Contar piezas con un sensor es de lo más habitual en envasado y paletizado. En planta se suelen usar los contadores CTU y CTD, y hay que decidir si la cuenta se conserva cuando se va la tensión.</p>
+<p>También es normal que el paro tenga prioridad sobre la marcha y que no se repita la misma marca de flanco en dos sitios, porque una detección estropearía la otra. Este STOP solo es un paro de servicio. Una parada de emergencia necesita su propio circuito de seguridad.</p>
+</div>
+</section>
+      <footer class="practice-end">
+        <a class="btn btn--primary" href="../../proyectos.html#formacion-plc-s7-1200">Ver más prácticas</a>
+        <a class="link-arrow" href="https://community.factoryio.com/t/s7-plcsim-template-projects/31" target="_blank" rel="noopener">Documentación externa: community.factoryio.com</a>
+      </footer>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="container site-foot__inner mono">
+    <span>© 2026 Eduardo Gómez · Tarragona</span>
+    <span>Automatización · Robótica · Industria 4.0</span>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+<script src="../../js/practica.js"></script>
+</body>
+</html>
